@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-4169A1?style=flat"/></a>
-  <img alt="Versión 0.6.4" src="https://img.shields.io/badge/versi%C3%B3n-0.6.4-6B9BFF?style=flat"/>
+  <img alt="Versión 0.7.0" src="https://img.shields.io/badge/versi%C3%B3n-0.7.0-6B9BFF?style=flat"/>
   <img alt="40 alertas" src="https://img.shields.io/badge/alertas-40-7C4DFF?style=flat"/>
   <img alt="5 turnos" src="https://img.shields.io/badge/turnos-5-2E9E7A?style=flat"/>
   <img alt="MITRE ATT&CK" src="https://img.shields.io/badge/MITRE-ATT%26CK-E07B39?style=flat"/>
@@ -57,7 +57,7 @@ Para el primer empleo en ciberseguridad piden experiencia, y para tener experien
         <img alt="HTML" src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
         <img alt="CSS" src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
         <img alt="Lucide" src="https://img.shields.io/badge/Lucide-F56565?style=for-the-badge&logo=lucide&logoColor=white"/><br>
-        <sub><code>sin framework · motor sin DOM · un único HTML de unos 1,4 MB (casi todo, las 14 ilustraciones de la portada) · Web Animations API</code></sub>
+        <sub><code>sin framework · motor sin DOM · un único HTML de unos 1,6 MB (casi todo, las 14 ilustraciones de la portada) · Web Animations API</code></sub>
       </td>
     </tr>
     <tr>
@@ -75,8 +75,8 @@ Para el primer empleo en ciberseguridad piden experiencia, y para tener experien
     </tr>
     <tr>
       <td valign="top"><code>├─ ◈ pruebas:</code><br><br>
-        <img alt="Unitarias" src="https://img.shields.io/badge/unitarias-61-2E8B57?style=for-the-badge"/>
-        <img alt="E2E" src="https://img.shields.io/badge/e2e-28-2E8B57?style=for-the-badge"/>
+        <img alt="Unitarias" src="https://img.shields.io/badge/unitarias-75-2E8B57?style=for-the-badge"/>
+        <img alt="E2E" src="https://img.shields.io/badge/e2e-42-2E8B57?style=for-the-badge"/>
         <img alt="axe" src="https://img.shields.io/badge/axe-0%20infracciones-2E8B57?style=for-the-badge"/><br>
         <sub><code>cada caso se resuelve leyendo sus registros · red bloqueada en el e2e · claro y oscuro, 1440 y 390 px</code></sub>
       </td>
@@ -90,7 +90,7 @@ Para el primer empleo en ciberseguridad piden experiencia, y para tener experien
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 0.6.4&nbsp;&nbsp;·&nbsp;&nbsp;nivel: SOC N1&nbsp;&nbsp;·&nbsp;&nbsp;empresa: Norte Logística (ficticia)&nbsp;&nbsp;·&nbsp;&nbsp;licencia: MIT</code></td>
+      <td colspan="2"><code>version: 0.7.0&nbsp;&nbsp;·&nbsp;&nbsp;nivel: SOC N1&nbsp;&nbsp;·&nbsp;&nbsp;empresa: Norte Logística (ficticia)&nbsp;&nbsp;·&nbsp;&nbsp;licencia: MIT</code></td>
     </tr>
   </tfoot>
 </table>
@@ -100,6 +100,16 @@ Para el primer empleo en ciberseguridad piden experiencia, y para tener experien
 ---
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
+
+### 0.7.0 · diciembre de 2026 · Contexto español
+
+Cerrar bien el ticket no es el final: si hay datos personales, alguien va a preguntar a quién hay que avisar y cuándo vence el plazo.
+
+- **Brechas y avisos.** Diez expedientes ya investigados, cuatro de ellos nacidos de alertas de los turnos. En cada uno decides qué ha pasado con los datos personales, si se notifica a la AEPD o basta el registro interno, si se comunica a las personas afectadas, a qué CERT obliga el ENS y en qué fecha y hora vencen las 72 horas. La corrección explica el porqué, enlaza la norma y, si fallas el plazo, dice qué error es: contar desde que ocurrió o contar solo días laborables. Un nivel 1 no notifica: por eso también descarga una **nota para el DPD** con los hechos que pide el artículo 33.3 del RGPD. [Fuentes y criterios](docs/fuentes-avisos.md).
+- **Mi plan.** La semana repartida en catorce sesiones sobre los días reales que elijas, con calendario, tareas que se marcan solas y archivo `.ics`. Si te retrasas, reparte lo pendiente desde hoy sin tocar lo hecho.
+- **Importar ya no borra a ciegas.** Antes, elegir un archivo sustituía todo el progreso al instante y sin vuelta atrás. Ahora se compara la copia con lo que tienes, avisa si perderías algo y se puede deshacer; borrar el progreso, también.
+- **La racha cuenta tu día, no el de Londres.** Practicar en España entre las 00:00 y la 01:00 (o las 02:00 en verano) contaba para el día anterior.
+- El buscador llega a todas las secciones, revisiones y expedientes; si el navegador no deja guardar, avisa; y «Acerca de» suma LinkedIn, portafolio y Hack The Box.
 
 ### 0.6.4 · noviembre de 2026 · Portada sin barra
 
@@ -225,6 +235,7 @@ Un junior no aprende con una nota: aprende cuando entiende **por qué** se escal
 | Comunícalo (0.5.0) | Las plantillas de escalado y de aviso a dirección de un SOC | Que el N2 pueda actuar con tu mensaje y que dirección entienda qué decidir |
 | Pregunta al N2 (0.5.0) | El analista de guardia al que se consulta en un turno | Cuándo merece la pena pedir ayuda, y que tiene un coste |
 | Defiende tu ticket (0.6.0) | Las preguntas de una entrevista técnica de SOC | Explicar una decisión frente a la alternativa y reconocer un error sin rodeos |
+| Brechas y avisos (0.7.0) | Las directrices del CEPD con casos resueltos y la guía de brechas de la AEPD | Qué necesita saber el DPD y cómo se cuentan las 72 horas |
 | Historias STAR (0.6.0) | Astrolabio, del mismo autor | Convertir la práctica en experiencia que se puede contar |
 
 <table>
@@ -245,11 +256,19 @@ Un junior no aprende con una nota: aprende cuando entiende **por qué** se escal
 <td width="50%"><img src="docs/capturas/pdf-claro.png" alt="Historial en PDF: una página del turno 1 con las alertas, la hora, el veredicto, la acción y la nota, con los errores en rojo"/><br/><sub><b>Historial en PDF</b> · una página por turno</sub></td>
 </tr>
 <tr>
+<td width="50%"><img src="docs/capturas/avisos-claro.png" alt="Brechas y avisos: expediente de 18 402 clientes en una nube personal, con cronología, hechos y la propuesta corregida con la línea de las 72 horas"/><br/><sub><b>Brechas y avisos</b> · el plazo mal contado, y por qué</sub></td>
+<td width="50%"><img src="docs/capturas/plan-claro.png" alt="Mi plan: calendario de diciembre con las sesiones marcadas y la tarjeta de la sesión del día"/><br/><sub><b>Mi plan</b> · catorce sesiones en tus días</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/capturas/avisos-oscuro.png" alt="Brechas y avisos en oscuro: un ayuntamiento cifrado y con los datos publicados, resuelto con 100"/><br/><sub><b>Sector público</b> · AEPD, vecinos y CCN-CERT, en oscuro</sub></td>
+<td width="50%"><img src="docs/capturas/importar-oscuro.png" alt="Importar copia: tabla que compara el progreso actual con el de la copia y avisa de que tiene menos"/><br/><sub><b>Importar</b> · qué pierdes, antes de perderlo</sub></td>
+</tr>
+<tr>
 <td colspan="2"><img src="docs/capturas/guia-oscuro.png" alt="Guía de investigación de la familia Equipos y procesos en modo oscuro, con las tareas del incidente en el ticket"/><br/><sub><b>Guía y tareas del incidente</b> · en oscuro</sub></td>
 </tr>
 </table>
 
-**Niveles.** Becario (0 XP) · Analista en prácticas (400) · Analista N1 (1200) · Analista N1 sénior (2400) · Listo para N2 (3400). Cada ticket suma su nota (hasta 100). **Insignias:** primer ticket, ticket perfecto, sin falsas alarmas, contención a tiempo, turno superado, constancia (tres días seguidos), revisor de IA, triaje rápido perfecto, comunicador, lista para la entrevista y semana completa.
+**Niveles.** Becario (0 XP) · Analista en prácticas (400) · Analista N1 (1200) · Analista N1 sénior (2400) · Listo para N2 (3400). Cada ticket suma su nota (hasta 100). **Insignias:** primer ticket, ticket perfecto, sin falsas alarmas, contención a tiempo, turno superado, constancia (tres días seguidos), revisor de IA, triaje rápido perfecto, comunicador, lista para la entrevista, avisa a quien toca y semana completa.
 
 ## <img src="docs/assets/icons/brain-circuit.svg" width="20" height="20" valign="middle"/> Mapa mental
 
@@ -302,8 +321,10 @@ timeline
 | <img src="docs/assets/icons/siren.svg" width="18"/> | **Turno** | Regleta, cola de alertas, alerta con registros filtrables y evidencias, ticket y corrección. Al completar el turno, informe de relevo. |
 | <img src="docs/assets/icons/brain-circuit.svg" width="18"/> | **Revisión de IA** | Diez alertas resueltas por un agente: informe con veredicto, acción, confianza, razonamiento y comprobaciones; aprobar o rechazar con el motivo y la acción correcta. |
 | <img src="docs/assets/icons/rocket.svg" width="18"/> | **Triaje rápido** | Diez alertas ya trabajadas, decididas con 1, 2 y 3; corrección al momento y repaso espaciado de lo fallado. |
-| <img src="docs/assets/icons/gauge.svg" width="18"/> | **Historial** | Tickets cerrados, nota media, veredictos acertados, amenazas cerradas por error, competencias, turnos y tickets; exportar e importar. |
-| <img src="docs/assets/icons/terminal.svg" width="18"/> | **Búsqueda** (`Ctrl K`) | Secciones, alertas y glosario. Nunca desvela respuestas: busca por la regla, no por la técnica. |
+| <img src="docs/assets/icons/gauge.svg" width="18"/> | **Historial** | Tickets cerrados, nota media, veredictos acertados, amenazas cerradas por error, competencias, turnos y tickets; exportar, e importar con comparación y deshacer. |
+| <img src="docs/assets/icons/scale.svg" width="18"/> | **Brechas y avisos** | Diez expedientes con cronología y hechos; cinco decisiones (tipo de brecha, AEPD, personas afectadas, CERT y plazo), corrección con la norma y nota para el DPD. |
+| <img src="docs/assets/icons/calendar-clock.svg" width="18"/> | **Mi plan** | Catorce sesiones en días reales: calendario, tareas de la sesión, mover, repartir lo atrasado y exportar a `.ics`. |
+| <img src="docs/assets/icons/terminal.svg" width="18"/> | **Búsqueda** (`Ctrl K`) | Todas las secciones, alertas, revisiones, expedientes y glosario. Nunca desvela respuestas: busca por la regla, no por la técnica. |
 | <img src="docs/assets/icons/user-round.svg" width="18"/> | **Ayuda** (`?`) | Guía, método de corrección generado desde el código, empresa y datos, atajos, glosario y acerca de. |
 
 ## <img src="docs/assets/icons/target.svg" width="20" height="20" valign="middle"/> Cómo se corrige
@@ -318,6 +339,8 @@ Cada ticket vale 100 puntos. Las cifras salen de las constantes del motor (`src/
 | Ticket: la mitad por llegar a 60 caracteres y la otra mitad por citar al menos la mitad de los datos del caso | 10 |
 
 Un turno se supera con sus ocho alertas cerradas y una nota media de **70** o más. En el ID de MITRE ATT&CK vale la subtécnica o la técnica padre.
+
+Los expedientes de **Brechas y avisos** valen otros 100: autoridad de datos 30, tipo de brecha 20, personas afectadas 20, CERT 15 y plazo 15.
 
 ## <img src="docs/assets/icons/image.svg" width="20" height="20" valign="middle"/> Capturas
 
@@ -439,8 +462,11 @@ Detalle en [SECURITY.md](SECURITY.md).
 | Motor | 31 | Corrección por criterio, normalización, MITRE, ruido determinista que nunca cita entidades del caso, historial, saneado de importaciones, CSV contra fórmulas, XP, racha (con el corte de un día sin práctica), niveles, insignias y entidades; corrección de la revisión de IA, repaso espaciado, selección del triaje rápido y saneado de revisiones, repaso y triaje importados; corrección de los mensajes (cada criterio con su texto bueno y su texto malo), ejemplos que cumplen su propia corrección, pistas del N2 y saneado de mensajes y preguntas |
 | Casos | 13 | Cada caso se resuelve leyendo sus registros, textos bilingües, solo IP de documentación y dominios `.example`, referencias cruzadas válidas; cada caso en una sola guía, su acción correcta siempre entre las salidas de la guía, ninguna guía cita datos de un caso y el árbol de decisión cubre las tres acciones y los tres veredictos; el turno de revisión cubre los cinco tipos de error y el agente solo cita lo que existe en los registros, salvo cuando alucina |
 | Entrevista | 8 | Preguntas según lo decidido (defender o reconocer el error), cada criterio con su texto bueno y su texto malo, 2160 respuestas de ejemplo que cumplen su corrección, historias STAR dentro de lo que acepta Astrolabio en los 40 casos y con textos al límite, saneado y el ejemplo compartido con Astrolabio al día |
-| Repositorio | 9 | HTML al día, CSP sin `unsafe-inline` en scripts, paridad de claves ES/EN, versión única, enlaces y cifras de este README, y la raíz que lleva a la aplicación en Pages, y etiquetas `<p>` del README emparejadas, y las 14 portadas (una por acento y tema) en WebP, incrustadas y sin imágenes sueltas en la raíz |
+| Avisos | 7 | Diez expedientes bilingües y resolubles; coherencia legal (el plazo solo corre si se notifica, riesgo alto implica notificar, cada CERT exige su papel en el ENS); las 72 horas en tres zonas horarias, con los dos errores habituales como fechas distintas; cada fallo resta su peso; contestar siempre lo mismo no aprueba; notas recalculadas al importar |
+| Plan | 5 | Las catorce sesiones cubren los 60 ejercicios una vez; reparto por días cruzando mes, año y cambio de hora; `.ics` según RFC 5545 (CRLF, 75 octetos, escapado, medianoche); saneado del plan; y el día local en Madrid y Bogotá |
+| Repositorio | 11 | HTML al día, CSP sin `unsafe-inline` en scripts, paridad de claves ES/EN, versión única, enlaces y cifras de este README, y la raíz que lleva a la aplicación en Pages, y etiquetas `<p>` del README emparejadas, y las 14 portadas (una por acento y tema) en WebP, incrustadas y sin imágenes sueltas en la raíz; atribución de Pin UI y sistema fijado en la CI |
 | E2E | 28 | Alerta de punta a punta, teclado, ayuda, inglés sin restos de español, exportar e importar, importación hostil, relevo, móvil, tema, movimiento (entrada antes de 450 ms), lateral plegable y portada; guía por pestañas, pivote por entidad, tareas que se marcan solas, XP y racha al cerrar, las cinco salidas del árbol de decisión e insignias; revisión de IA (aprobar, cazar un error, nota recalculada) y triaje rápido (bloqueo, teclas, XP solo en la primera ronda, repaso); Pregunta al N2 (límite por turno, coste en XP, respuesta congelada) y Comunícalo (corrección, XP y exportación); barra superior del móvil en 320, 390 y 430 px; Defiende tu ticket (XP, error y reinicio al reabrir), historias STAR de un ticket o de todos y PDF de una página por turno comprobado con `pdfinfo`; la portada cambia de ilustración y de brillo del ojo con el interruptor de tema y con cada acento; en el móvil, «Ajustes» cambia el acento y la portada a 320 y 390 px; portada sin barra: barra lateral y lupa a la izquierda, el resto a la derecha de la cabeza del robot, la lupa abre el buscador, sin tocar el título y sincronizados con la barra de las demás vistas |
+| E2E · contexto | 14 | Los diez expedientes desde la pantalla, insignia y exportación; error de plazo y nota para el DPD; teclado; crear, mover, repartir y exportar el plan; importar comparando, soltando el archivo y deshaciendo; borrar y deshacer; medianoche en España; navegador que no deja guardar; búsqueda completa; móvil a 390 y 320 px sin desbordes ni texto cortado |
 | Accesibilidad | 4 | axe en vistas, estados y todos los diálogos, en claro y oscuro, a 1440 y 390 px: 0 infracciones |
 
 ## <img src="docs/assets/icons/calendar-clock.svg" width="20" height="20" valign="middle"/> Hoja de ruta
@@ -454,13 +480,16 @@ Detalle en [ROADMAP.md](ROADMAP.md).
 - [x] 0.4.0 · El nivel 1 en la era de la IA: revisión del agente de IA y triaje rápido diario
 - [x] 0.5.0 · Comunicar y pedir ayuda: mensajes a N2 y a dirección corregidos en local y «Pregunta al N2»
 - [x] 0.6.0 · Del ticket a la entrevista: «Defiende tu ticket», historias STAR para Astrolabio e historial en PDF
-- [ ] 0.7.0 · Contexto español: RGPD, ENS e INCIBE-CERT en los casos
+- [x] 0.7.0 · Contexto español: brechas y avisos (RGPD, ENS, INCIBE-CERT y CCN-CERT), Mi plan e importación con deshacer
 
 ## <img src="docs/assets/icons/triangle-alert.svg" width="20" height="20" valign="middle"/> Limitaciones conocidas
 
 - Los casos son ficticios y están escritos a mano: enseñan el razonamiento de un nivel 1, no sustituyen la experiencia en un SOC real.
 - La corrección es automática: compara con una solución por caso y busca datos en el ticket y en los mensajes; comprueba que estén las piezas que necesita quien los lee, no valora el estilo de la redacción.
 - El progreso vive en el navegador: si borras sus datos, se pierde. Usa **Historial → Copia de seguridad**.
+- «Brechas y avisos» es material formativo con las normas consultadas el 23 de diciembre de 2026. No es asesoramiento jurídico y no lo ha revisado un DPD ni un abogado.
+- Deshacer una importación o un borrado funciona hasta que se recarga la página.
+- Probado en Chromium. Sin probar en Firefox, Safari ni en un teléfono físico.
 - Las notas de ITSM de los registros están en español también en inglés, como en una empresa española.
 
 ## <img src="docs/assets/icons/folder-tree.svg" width="20" height="20" valign="middle"/> Estructura
@@ -482,23 +511,27 @@ Blue-Jr/
 │   │   ├── 04c-revision.js       Revisión del agente de IA y triaje rápido
 │   │   ├── 04d-comunicar.js      Comunícalo y Pregunta al N2
 │   │   ├── 04e-entrevista.js     Defiende tu ticket, historias STAR e historial imprimible
+│   │   ├── 04f-avisos.js         Brechas y avisos y nota para el DPD
+│   │   ├── 04g-plan.js           Mi plan: calendario, sesiones y .ics
+│   │   ├── 04h-copia.js          Importar con comparación y deshacer
 │   │   └── 05-events.js          Eventos, teclado y arranque
-│   ├── data/                     empresa.json, t1…t5.json (40 casos), guias.json y revision.json
+│   ├── data/                     empresa.json, t1…t5.json (40 casos), guias.json, revision.json y avisos.json
 │   ├── styles/bluejr.css         Tokens, claro y oscuro, siete acentos, móvil
+│   ├── styles/pinui.css          Componentes adaptados de Pin UI, plan y avisos
 │   └── fonts/                    Outfit y Geist Mono (OFL)
 │
 ├── 🛠️ scripts/                   build.mjs · iconos.mjs · capturas.mjs · ejemplo-star.mjs
 ├── 🧪 tests/                     Motor, casos, repositorio, e2e y accesibilidad
 ├── 📄 docs/                      Capturas, cabecera, pie e iconos del README
 ├── 🌐 index.html · dist/         El HTML compilado (descargable y publicado)
-└── ⚖️ LICENSE                    MIT
+└── ⚖️ LICENSE · NOTICE           MIT y atribuciones
 ```
 
 ## <img src="docs/assets/icons/scale.svg" width="20" height="20" valign="middle"/> Licencia
 
 © 2026 Yoandy Ramírez Delgado. Código y contenido bajo licencia [MIT](LICENSE).
 
-Componentes de terceros: iconos de [Lucide](https://lucide.dev) (ISC) y fuentes Outfit y Geist Mono (SIL Open Font License, en `src/fonts/`). Las ilustraciones de la portada (`src/img/`) las aporta el autor. Blue-Jr es un proyecto independiente con fines formativos: no está afiliado ni respaldado por MITRE, ENISA ni ningún fabricante. MITRE ATT&CK® es marca registrada de The MITRE Corporation y las técnicas se citan solo por su ID. Empresa, personas, equipos, IP (RFC 5737) y dominios (`.example`) son inventados.
+Componentes de terceros: iconos de [Lucide](https://lucide.dev) (ISC) y fuentes Outfit y Geist Mono (SIL Open Font License, en `src/fonts/`); calendario, tarjeta de tareas y zona de soltar adaptados de [Pin UI](https://github.com/shadcn-labs/Pin-UI) (MIT, ver [NOTICE](NOTICE)). Las ilustraciones de la portada (`src/img/`) las aporta el autor. Blue-Jr es un proyecto independiente con fines formativos: no está afiliado ni respaldado por MITRE, ENISA, la AEPD, INCIBE, el CCN ni ningún fabricante. MITRE ATT&CK® es marca registrada de The MITRE Corporation y las técnicas se citan solo por su ID. Empresa, personas, equipos, IP (RFC 5737) y dominios (`.example`) son inventados.
 
 ## <img src="docs/assets/icons/user-round.svg" width="20" height="20" valign="middle"/> Autor
 

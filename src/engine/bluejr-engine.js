@@ -169,8 +169,8 @@ const BJ = (() => {
   const HORA = /^\d{2}:\d{2}:\d{2}$/;
 
   /** Deja solo lo que Blue-Jr sabe leer, con tipos, longitudes y listas permitidas. Recalcula la nota. */
-  function sanearEstado(bruto, indice, indiceRev = {}) {
-    const out = { v: 1, perfil: { nombre: '' }, respuestas: {}, relevos: {}, revisiones: {}, repaso: {}, rapido: {}, mensajes: {}, n2: {}, defensas: {} };
+  function sanearEstado(bruto, indice, indiceRev = {}, indiceAvisos = {}) {
+    const out = { v: 1, perfil: { nombre: '' }, respuestas: {}, relevos: {}, revisiones: {}, repaso: {}, rapido: {}, mensajes: {}, n2: {}, defensas: {}, avisos: {}, plan: null };
     if (!bruto || typeof bruto !== 'object') return out;
     out.perfil.nombre = corta(bruto.perfil?.nombre, LIMITES.nombre);
     const resp = bruto.respuestas && typeof bruto.respuestas === 'object' ? bruto.respuestas : {};
@@ -253,6 +253,22 @@ const BJ = (() => {
       limpio.cuando = typeof d.cuando === 'string' && !Number.isNaN(Date.parse(d.cuando)) ? d.cuando : null;
       out.defensas[id] = limpio;
     }
+    for (const [id, a] of Object.entries(obj(bruto.avisos))) {
+      const item = Object.hasOwn(indiceAvisos, id) ? indiceAvisos[id] : null;
+      if (!item || !a || typeof a !== 'object') continue;
+      const limpio = { cuando: typeof a.cuando === 'string' && !Number.isNaN(Date.parse(a.cuando)) ? a.cuando : null };
+      for (const [k, opciones] of Object.entries(OPCIONES_AVISO)) limpio[k] = opciones.includes(a[k]) ? a[k] : null;
+      // Igual que en los tickets: la nota de una copia no vale, se vuelve a calcular.
+      if (a.cerrado === true && avisoCompleto(limpio)) { limpio.cerrado = true; limpio.nota = corregirAviso(item, limpio).nota; }
+      out.avisos[id] = limpio;
+    }
+    const plan = obj(bruto.plan);
+    if (plan.fechas) {
+      const fechas = {};
+      for (const id of IDS_PLAN) if (fecha(obj(plan.fechas)[id])) fechas[id] = plan.fechas[id];
+      const dias = Array.isArray(plan.dias) ? [1, 2, 3, 4, 5, 6, 7].filter((d) => plan.dias.includes(d)) : [];
+      if (Object.keys(fechas).length) out.plan = { fechas, dias: dias.length ? dias : [1, 2, 3, 4, 5], hora: typeof plan.hora === 'string' && HORA_CORTA.test(plan.hora) ? plan.hora : '19:00' };
+    }
     return out;
   }
 
@@ -267,13 +283,19 @@ const BJ = (() => {
   ]);
   const DIA_MS = 86400000;
   const diaIso = (d) => new Date(d).toISOString().slice(0, 10);
+  /** Día del calendario de quien practica. Las fechas se guardan en UTC: sin esto, practicar en España a las 00:30 contaba para el día anterior. */
+  const diaLocal = (cuando = new Date()) => {
+    if (typeof cuando === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(cuando)) return cuando;
+    const d = new Date(cuando);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
   const diaAntes = (iso, n = 1) => diaIso(Date.parse(iso + 'T00:00:00Z') - n * DIA_MS);
 
-  function progreso(respuestas = {}, hoy = diaIso(Date.now())) {
+  function progreso(respuestas = {}, hoy = diaLocal()) {
     const cerradas = Object.values(respuestas).filter((r) => r && typeof r.nota === 'number');
     const xp = cerradas.reduce((a, r) => a + r.nota, 0);
     const porDia = {};
-    for (const r of cerradas) if (r.cuando) { const d = r.cuando.slice(0, 10); porDia[d] = (porDia[d] || 0) + r.nota; }
+    for (const r of cerradas) if (r.cuando) { const d = diaLocal(r.cuando); porDia[d] = (porDia[d] || 0) + r.nota; }
     // La racha cuenta días seguidos con al menos un ticket; si hoy aún no hay, se mira desde ayer.
     let d = porDia[hoy] ? hoy : diaAntes(hoy), racha = 0;
     while (porDia[d] !== undefined) { racha++; d = diaAntes(d); }
@@ -303,6 +325,7 @@ const BJ = (() => {
       ['rapido', extra.rapidoPerfecto === true],
       ['comunicador', (extra.mensajes || 0) >= 5],
       ['entrevista', (extra.defensas || 0) >= 3],
+      ['avisador', (extra.avisos || 0) >= 5],
       ['semana', hechos.length === casos.length && casos.length > 0]
     ];
     return lista.map(([id, ok]) => ({ id, ok }));
@@ -326,6 +349,88 @@ const BJ = (() => {
       { id: 'accion', peso: PESOS_REV.accion, puntos: accion ? PESOS_REV.accion : 0, esperado: item.accion, valor: r.accion ?? null }
     ];
     return { nota: criterios.reduce((a, c) => a + c.puntos, 0), criterios, cazado: !bien && dictamen };
+  }
+
+  /* ---------- A quién se avisa (contexto español, 0.7.0) ----------
+   * Un expediente ya investigado por el SOC: hay que decir si es una brecha de datos personales, qué se hace
+   * con la autoridad, si se comunica a las personas, a qué CERT obliga el ENS y cuándo vence el plazo.
+   * Un nivel 1 no notifica: prepara los hechos para quien decide (DPD y responsable del tratamiento). */
+  const OPCIONES_AVISO = Object.freeze({
+    tipo: Object.freeze(['confidencialidad', 'integridad', 'disponibilidad', 'ninguna']),
+    autoridad: Object.freeze(['notificar', 'registro', 'responsable', 'nada']),
+    afectados: Object.freeze(['comunicar', 'no']),
+    cert: Object.freeze(['nadie', 'incibe', 'ccn']),
+    plazo: Object.freeze(['constancia', 'suceso', 'laborables', 'ninguno'])
+  });
+  const PESOS_AVISO = Object.freeze({ tipo: 20, autoridad: 30, afectados: 20, cert: 15, plazo: 15 });
+  const HORAS_AEPD = 72; // art. 33.1 del RGPD
+  const avisoCompleto = (r) => Object.keys(OPCIONES_AVISO).every((k) => OPCIONES_AVISO[k].includes(r?.[k]));
+  function corregirAviso(item, r = {}) {
+    const criterios = Object.keys(OPCIONES_AVISO).map((id) => {
+      // «tipo» admite varias respuestas defendibles: perder un portátil es pérdida y posible acceso.
+      const validas = Array.isArray(item[id]) ? item[id] : [item[id]];
+      return { id, peso: PESOS_AVISO[id], puntos: validas.includes(r[id]) ? PESOS_AVISO[id] : 0, esperado: validas[0], valor: r[id] ?? null };
+    });
+    return { nota: criterios.reduce((a, c) => a + c.puntos, 0), criterios };
+  }
+  /* Las horas de los expedientes son de pared ('2026-11-05T17:20'): se suman en UTC para que no dependan de la zona del navegador. */
+  const sumaHoras = (iso, h) => new Date(Date.parse(iso + ':00Z') + h * 3600000).toISOString().slice(0, 16);
+  function sumaLaborables(iso, n) {
+    let x = iso;
+    while (n > 0) { x = sumaHoras(x, 24); const d = new Date(x + ':00Z').getUTCDay(); if (d !== 0 && d !== 6) n--; }
+    return x;
+  }
+  /** Las tres fechas entre las que hay que elegir, en orden cronológico: la buena y los dos errores habituales. */
+  function plazosAviso(item) {
+    return [
+      { id: 'constancia', vence: sumaHoras(item.constancia, HORAS_AEPD) },
+      { id: 'suceso', vence: sumaHoras(item.ocurrio, HORAS_AEPD) },
+      { id: 'laborables', vence: sumaLaborables(item.constancia, 3) }
+    ].sort((a, b) => a.vence.localeCompare(b.vence));
+  }
+
+  /* ---------- Mi plan: la semana repartida en días reales ----------
+   * Catorce sesiones fijas. Si están hechas se deduce de los tickets; aquí solo se guarda la fecha de cada una. */
+  const HORA_CORTA = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const IDS_PLAN = Object.freeze(['T1-a', 'T1-b', 'T2-a', 'T2-b', 'R-a', 'T3-a', 'T3-b', 'T4-a', 'T4-b', 'N-a', 'T5-a', 'T5-b', 'R-b', 'N-b']);
+  const MIN_SESION = 45;
+  function sesionesPlan(grupos) {
+    return IDS_PLAN.map((id) => {
+      const [g, mitad] = id.split('-');
+      const items = grupos[g] || [];
+      const corte = Math.ceil(items.length / 2);
+      return { id, grupo: g, mitad: mitad === 'a' ? 1 : 2, items: mitad === 'a' ? items.slice(0, corte) : items.slice(corte) };
+    });
+  }
+  /** Una sesión por día elegido (1 = lunes … 7 = domingo), en orden, desde la fecha indicada. */
+  function repartirPlan(ids, desde, dias) {
+    const elegidos = dias.filter((d) => Number.isInteger(d) && d >= 1 && d <= 7);
+    if (!elegidos.length) return {};
+    const fechas = {};
+    let d = desde;
+    for (const id of ids) {
+      while (!elegidos.includes(new Date(d + 'T00:00:00Z').getUTCDay() || 7)) d = diaAntes(d, -1);
+      fechas[id] = d;
+      d = diaAntes(d, -1);
+    }
+    return fechas;
+  }
+  /** Calendario iCalendar (RFC 5545): líneas CRLF de 75 octetos como mucho, texto escapado y hora local sin zona. */
+  function icsPlan(eventos, { hora = '19:00', sello = new Date() } = {}) {
+    const txt = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    const octetos = (c) => { const n = c.codePointAt(0); return n < 0x80 ? 1 : n < 0x800 ? 2 : n < 0x10000 ? 3 : 4; };
+    const doblar = (l) => { let out = '', n = 0; for (const c of l) { const o = octetos(c); if (n + o > 75) { out += '\r\n '; n = 1; } out += c; n += o; } return out; };
+    const local = (iso) => iso.replace(/[-:]/g, '') + '00';
+    const marca = new Date(sello).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const o = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Blue-Jr//Plan//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    for (const e of eventos) {
+      const ini = `${e.fecha}T${hora}`;
+      const fin = new Date(Date.parse(ini + ':00Z') + MIN_SESION * 60000).toISOString().slice(0, 16);
+      o.push('BEGIN:VEVENT', `UID:bluejr-${e.id.toLowerCase()}@blue-jr.example`, `DTSTAMP:${marca}`, `DTSTART:${local(ini)}`, `DTEND:${local(fin)}`,
+        `SUMMARY:${txt(e.titulo)}`, `DESCRIPTION:${txt(e.texto)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${txt(e.titulo)}`, 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT');
+    }
+    o.push('END:VCALENDAR');
+    return o.map(doblar).join('\r\n') + '\r\n';
   }
 
   /* ---------- Triaje rápido con repaso espaciado ----------
@@ -554,7 +659,7 @@ const BJ = (() => {
     const leccion = error && defOk.has(error) && def[error] ? def[error].trim()
       : (es ? 'Qué me llevo: ' : 'What I take away: ') + (L(caso.explica).match(/^[^.]+\./)?.[0] || L(caso.explica));
     const comps = [...new Set([...caso.competencias.map((k) => COMP_ASTROLABIO[k]).filter(Boolean), ...((extra.mensajes || []).length ? ['comunicacion'] : [])])].slice(0, STAR_LIMITES.competencias);
-    const dia = typeof resp.cuando === 'string' && /^\d{4}-\d{2}-\d{2}/.test(resp.cuando) ? resp.cuando.slice(0, 10) : diaIso(Date.now());
+    const dia = diaLocal(typeof resp.cuando === 'string' && !Number.isNaN(Date.parse(resp.cuando)) ? resp.cuando : new Date());
     return {
       id: idHistoria(caso),
       titulo: corte(`${L(caso.titulo)} (${caso.id}, Blue-Jr)`, STAR_LIMITES.titulo),
@@ -605,6 +710,6 @@ const BJ = (() => {
     return { cuentas: top(cuenta.cuentas), ips: top(cuenta.ips), equipos: top(cuenta.equipos) };
   }
 
-  return { PREGUNTAS_DEF, XP_DEFENSA, DEF_PALABRAS, preguntasDefensa, corregirDefensa, modeloDefensa, COMP_ASTROLABIO, STAR_LIMITES, idHistoria, historiaStar, sobreHistorias, TIPOS_MENSAJE, XP_MENSAJE, corregirMensaje, modeloMensaje, PREGUNTAS_N2, LIMITE_N2, COSTE_N2, pistaN2, ERRORES_IA, DICTAMENES, PESOS_REV, corregirRevision, CAJAS, RAPIDO_N, XP_RAPIDO, repasar, sesionRapida, META_DIARIA, NIVELES, progreso, insignias, entidades, PESOS, UMBRAL_APTO, TICKET_MIN, VEREDICTOS, ACCIONES, SEVERIDADES, COMPETENCIAS, LIMITES, semilla, azar, registros, normalizar, camposDe, campoBien, clavesEn, corregir, resumenTurno, historial, safeParse, sanearEstado, celdaCsv, HORA };
+  return { diaLocal, OPCIONES_AVISO, PESOS_AVISO, HORAS_AEPD, avisoCompleto, corregirAviso, plazosAviso, IDS_PLAN, MIN_SESION, HORA_CORTA, sesionesPlan, repartirPlan, icsPlan, PREGUNTAS_DEF, XP_DEFENSA, DEF_PALABRAS, preguntasDefensa, corregirDefensa, modeloDefensa, COMP_ASTROLABIO, STAR_LIMITES, idHistoria, historiaStar, sobreHistorias, TIPOS_MENSAJE, XP_MENSAJE, corregirMensaje, modeloMensaje, PREGUNTAS_N2, LIMITE_N2, COSTE_N2, pistaN2, ERRORES_IA, DICTAMENES, PESOS_REV, corregirRevision, CAJAS, RAPIDO_N, XP_RAPIDO, repasar, sesionRapida, META_DIARIA, NIVELES, progreso, insignias, entidades, PESOS, UMBRAL_APTO, TICKET_MIN, VEREDICTOS, ACCIONES, SEVERIDADES, COMPETENCIAS, LIMITES, semilla, azar, registros, normalizar, camposDe, campoBien, clavesEn, corregir, resumenTurno, historial, safeParse, sanearEstado, celdaCsv, HORA };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = BJ;

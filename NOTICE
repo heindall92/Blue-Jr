@@ -1,0 +1,32 @@
+Blue-Jr
+Copyright (c) 2026 Yoandy Ramírez Delgado. Licencia MIT (ver LICENSE).
+
+Este proyecto incluye trabajo de terceros:
+
+Pin UI · https://github.com/shadcn-labs/Pin-UI
+  Componentes adaptados a JavaScript y CSS sin dependencias: calendar-card, task-card y dynamic-drop-zone
+  (src/styles/pinui.css, src/app/04g-plan.js, src/app/04h-copia.js).
+  El nombre, el logotipo y el material de demostración de Pin UI no se incluyen.
+  Licencia: MIT License (texto abajo).
+
+Lucide · https://lucide.dev
+  Iconos de src/app/02-icons.js. Licencia ISC.
+
+Outfit y Geist Mono
+  Tipografías de src/fonts/. SIL Open Font License 1.1.
+
+--------------------------------------------------------------------------------
+MIT License (Pin UI)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

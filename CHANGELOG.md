@@ -2,6 +2,27 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [0.7.0] - 2026-12-23
+
+### Añadido
+- «Brechas y avisos» (`#avisos`): diez expedientes en `src/data/avisos.json` con cinco decisiones corregidas en el motor (`corregirAviso`, `plazosAviso`), explicación, normas enlazadas, línea de las 72 horas y nota para el DPD en Markdown. Suma XP, insignia «Avisa a quien toca» y sección en el historial exportable. Fuentes en `docs/fuentes-avisos.md`.
+- «Mi plan» (`#plan`): catorce sesiones repartidas en días reales, calendario con teclado, sesión que se marca sola, mover, repartir lo atrasado desde hoy y exportación `.ics`.
+- Importar abre un diálogo con zona de soltar y una tabla que compara la copia con el progreso actual. Importar y borrar se pueden deshacer hasta recargar.
+- Aviso, una sola vez, cuando el navegador no deja guardar.
+- Buscador: triaje rápido, revisión de IA, brechas y plan, más los títulos de revisiones y expedientes.
+- «Acerca de»: LinkedIn, portafolio y Hack The Box. Glosario: RGPD, AEPD, DPD, ENS, INCIBE-CERT y CCN-CERT.
+- `NOTICE` con la atribución de Pin UI (calendar-card, task-card y dynamic-drop-zone, MIT).
+
+### Corregido
+- Importar una copia sustituía todo el progreso sin preguntar y sin vuelta atrás.
+- La racha, la meta diaria y las fechas de los archivos usaban el día UTC: practicar en España pasada la medianoche contaba para el día anterior.
+- Soltar un archivo en la página abría el archivo en lugar de la aplicación.
+- A 320 px en inglés, un botón del historial desbordaba 3 px.
+- CI en rojo desde el 15 de diciembre: `ubuntu-latest` pasó a ser la 26.04, que Playwright 1.56 no admite. Fijada `ubuntu-24.04`.
+
+### Pruebas
+- 14 unitarias (avisos, plan y repositorio) y 14 e2e nuevas. axe cubre las vistas y diálogos nuevos. La regla de tamaño de los botones se repite en dos posiciones de desplazamiento para no contar como pequeño uno tapado a medias por la barra fija.
+
 ## [0.6.4] - 2026-11-09
 
 ### Cambiado

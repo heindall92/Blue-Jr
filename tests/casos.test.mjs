@@ -55,7 +55,7 @@ test('mezcla de veredictos realista: hay falsos positivos y benignos en cada tur
 test('solo datos de documentación: IP públicas RFC 5737, red interna 10.20/16 y dominios .example', () => {
   const ip = /\b(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\b/g;
   const permitida = (a, b, c) => (a === 10 && b === 20) || (a === 192 && b === 0 && c === 2) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113);
-  const todo = JSON.stringify([...TURNOS, leerJson('src/data/empresa.json'), leerJson('src/data/revision.json')]);
+  const todo = JSON.stringify([...TURNOS, leerJson('src/data/empresa.json'), leerJson('src/data/revision.json'), leerJson('src/data/avisos.json')]);
   for (const m of todo.matchAll(ip)) assert.ok(permitida(+m[1], +m[2], +m[3]), `IP no permitida ${m[0]}`);
   // eicar.com es el nombre del fichero de prueba EICAR, no un dominio.
   for (const m of todo.matchAll(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(com|net|org|es|io|ru|cn)\b/gi)) if (m[0].toLowerCase() !== 'eicar.com') assert.fail(`dominio real ${m[0]}`);

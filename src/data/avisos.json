@@ -1,0 +1,734 @@
+{
+  "id": "N",
+  "tema": {
+    "es": "A quién se avisa",
+    "en": "Who gets told"
+  },
+  "casos": [
+    {
+      "id": "N-01",
+      "caso": "T4-06",
+      "rol": "responsable",
+      "titulo": {
+        "es": "18 402 clientes en la nube personal de un empleado",
+        "en": "18,402 customers in an employee's personal cloud"
+      },
+      "resumen": {
+        "es": "Una persona que deja la empresa subió un ZIP con la base de clientes a su almacenamiento personal. El nivel 2 abrió la copia del fichero y confirmó qué contiene.",
+        "en": "A person who is leaving uploaded a ZIP with the customer database to their personal storage. Tier 2 opened a copy of the file and confirmed what is in it."
+      },
+      "ocurrio": "2026-11-05T11:41",
+      "constancia": "2026-11-05T17:20",
+      "cronologia": [
+        [
+          "2026-11-05T11:41",
+          {
+            "es": "Termina la subida del ZIP",
+            "en": "The ZIP upload finishes"
+          }
+        ],
+        [
+          "2026-11-05T11:50",
+          {
+            "es": "Salta la alerta del DLP: posible fuga, contenido sin comprobar",
+            "en": "The DLP alert fires: possible leak, content not checked yet"
+          }
+        ],
+        [
+          "2026-11-05T17:20",
+          {
+            "es": "El nivel 2 confirma que el fichero lleva datos reales de clientes y avisa al DPD",
+            "en": "Tier 2 confirms the file holds real customer data and tells the DPO"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Nombre, DNI, IBAN, correo y dirección",
+          "en": "Name, national ID, IBAN, email and address"
+        },
+        "personas": {
+          "es": "18 402 clientes",
+          "en": "18,402 customers"
+        },
+        "proteccion": {
+          "es": "Ninguna: ZIP sin contraseña",
+          "en": "None: ZIP without a password"
+        },
+        "medidas": {
+          "es": "Cuenta deshabilitada. Nadie ha recuperado el fichero ni sabe si se ha compartido",
+          "en": "Account disabled. Nobody has recovered the file or knows whether it was shared"
+        }
+      },
+      "tipo": [
+        "confidencialidad"
+      ],
+      "autoridad": "notificar",
+      "afectados": "comunicar",
+      "cert": "nadie",
+      "plazo": "constancia",
+      "explica": {
+        "es": "DNI e IBAN juntos permiten suplantar y estafar a 18 402 personas, y el fichero sigue fuera de control: hay riesgo, y es alto. Se notifica a la AEPD y se comunica a los clientes. Las 72 horas cuentan desde las 17:20, cuando se confirmó que había datos personales, y vencen en domingo: los fines de semana cuentan.",
+        "en": "National ID and IBAN together allow impersonation and fraud against 18,402 people, and the file is still out of control: there is a risk, and it is high. The AEPD is notified and the customers are told. The 72 hours run from 17:20, when personal data was confirmed, and they end on a Sunday: weekends count."
+      },
+      "normas": [
+        "33.1",
+        "34",
+        "computo"
+      ]
+    },
+    {
+      "id": "N-02",
+      "caso": null,
+      "rol": "responsable",
+      "titulo": {
+        "es": "Portátil de Finanzas olvidado en un tren",
+        "en": "Finance laptop left on a train"
+      },
+      "resumen": {
+        "es": "Una persona de Finanzas se deja el portátil en el tren y lo comunica a primera hora del día siguiente. No aparece.",
+        "en": "Someone in Finance leaves the laptop on a train and reports it first thing the next day. It does not turn up."
+      },
+      "ocurrio": "2026-11-04T19:30",
+      "constancia": "2026-11-05T08:40",
+      "cronologia": [
+        [
+          "2026-11-04T19:30",
+          {
+            "es": "El portátil se queda en el tren, apagado",
+            "en": "The laptop is left on the train, switched off"
+          }
+        ],
+        [
+          "2026-11-05T08:40",
+          {
+            "es": "La persona lo comunica; soporte confirma que guardaba datos personales",
+            "en": "The person reports it; helpdesk confirms it held personal data"
+          }
+        ],
+        [
+          "2026-11-05T09:10",
+          {
+            "es": "IT revoca sus certificados y ordena el borrado remoto",
+            "en": "IT revokes its certificates and orders a remote wipe"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Copia local de facturas con nombre e IBAN",
+          "en": "Local copy of invoices with name and IBAN"
+        },
+        "personas": {
+          "es": "Unos 900 clientes",
+          "en": "About 900 customers"
+        },
+        "proteccion": {
+          "es": "Disco cifrado entero con TPM y PIN de arranque. El PIN no iba con el equipo",
+          "en": "Full-disk encryption with TPM and boot PIN. The PIN was not with the device"
+        },
+        "medidas": {
+          "es": "Hay copia de todo en SRV-FS01: no se ha perdido información",
+          "en": "Everything is backed up on SRV-FS01: no information was lost"
+        }
+      },
+      "tipo": [
+        "disponibilidad",
+        "confidencialidad"
+      ],
+      "autoridad": "registro",
+      "afectados": "no",
+      "cert": "nadie",
+      "plazo": "ninguno",
+      "explica": {
+        "es": "Es una brecha, porque se ha perdido un equipo con datos personales, pero el cifrado fuerte con la clave a salvo hace improbable el riesgo, y hay copia. No se notifica, pero se documenta en el registro interno: qué pasó, efectos y medidas (art. 33.5). Si mañana apareciera el PIN apuntado en la funda, habría que volver a valorarlo.",
+        "en": "It is a breach, because a device with personal data was lost, but strong encryption with a safe key makes a risk unlikely, and there is a backup. It is not notified, but it goes in the internal register: what happened, effects and measures (art. 33.5). If the PIN turned up written on the sleeve tomorrow, it would have to be assessed again."
+      },
+      "normas": [
+        "33.5",
+        "cifrado"
+      ]
+    },
+    {
+      "id": "N-03",
+      "caso": "T4-01",
+      "rol": "responsable",
+      "titulo": {
+        "es": "212 intentos de inyección SQL, todos parados",
+        "en": "212 SQL injection attempts, all stopped"
+      },
+      "resumen": {
+        "es": "Dirección ha oído que «nos han atacado la base de clientes» y pregunta si hay que avisar a la AEPD.",
+        "en": "Management has heard that \"our customer database was attacked\" and asks whether the AEPD has to be told."
+      },
+      "ocurrio": "2026-11-05T08:05",
+      "constancia": "2026-11-05T10:00",
+      "cronologia": [
+        [
+          "2026-11-05T08:05",
+          {
+            "es": "Empiezan las peticiones con sqlmap contra /pedidos",
+            "en": "The sqlmap requests against /pedidos begin"
+          }
+        ],
+        [
+          "2026-11-05T08:06",
+          {
+            "es": "212 peticiones, 212 bloqueadas por el WAF con 403",
+            "en": "212 requests, 212 blocked by the WAF with 403"
+          }
+        ],
+        [
+          "2026-11-05T10:00",
+          {
+            "es": "El nivel 2 revisa el servidor y la base de datos: ninguna petición llegó",
+            "en": "Tier 2 checks the server and the database: no request got through"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Ninguno: no hubo acceso a la base de datos",
+          "en": "None: the database was not accessed"
+        },
+        "personas": {
+          "es": "Ninguna",
+          "en": "None"
+        },
+        "proteccion": {
+          "es": "El WAF paró todas las peticiones",
+          "en": "The WAF stopped every request"
+        },
+        "medidas": {
+          "es": "IP bloqueada y regla revisada",
+          "en": "IP blocked and rule reviewed"
+        }
+      },
+      "tipo": [
+        "ninguna"
+      ],
+      "autoridad": "nada",
+      "afectados": "no",
+      "cert": "nadie",
+      "plazo": "ninguno",
+      "explica": {
+        "es": "Hubo un ataque, pero no una brecha de datos personales: nadie accedió a datos, ni los cambió, ni los borró. Un incidente de seguridad solo es una brecha del RGPD cuando afecta a datos personales. Basta el ticket. Notificar «por si acaso» no protege a nadie y confunde.",
+        "en": "There was an attack but not a personal data breach: nobody accessed, changed or deleted data. A security incident is only a GDPR breach when it affects personal data. The ticket is enough. Notifying \"just in case\" protects nobody and confuses."
+      },
+      "normas": [
+        "4.12"
+      ]
+    },
+    {
+      "id": "N-04",
+      "caso": "T2-05",
+      "rol": "responsable",
+      "titulo": {
+        "es": "500 correos de Finanzas leídos por una aplicación falsa",
+        "en": "500 Finance emails read by a fake app"
+      },
+      "resumen": {
+        "es": "La aplicación «PDF Converter Pro» descargó 500 mensajes del buzón de p.sanz. El nivel 2 los ha revisado uno a uno.",
+        "en": "The \"PDF Converter Pro\" app downloaded 500 messages from p.sanz's mailbox. Tier 2 has gone through them one by one."
+      },
+      "ocurrio": "2026-11-03T11:08",
+      "constancia": "2026-11-04T09:30",
+      "cronologia": [
+        [
+          "2026-11-03T11:08",
+          {
+            "es": "La aplicación descarga 500 mensajes",
+            "en": "The app downloads 500 messages"
+          }
+        ],
+        [
+          "2026-11-03T11:10",
+          {
+            "es": "Alerta de consentimiento; se revoca el acceso",
+            "en": "Consent alert; access is revoked"
+          }
+        ],
+        [
+          "2026-11-04T09:30",
+          {
+            "es": "El nivel 2 confirma que entre los correos hay nóminas y partes de baja",
+            "en": "Tier 2 confirms that the emails include payslips and sick notes"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Nóminas con IBAN y partes de baja médica",
+          "en": "Payslips with IBAN and medical sick notes"
+        },
+        "personas": {
+          "es": "96 personas de la plantilla",
+          "en": "96 members of staff"
+        },
+        "proteccion": {
+          "es": "Ninguna: adjuntos sin cifrar",
+          "en": "None: unencrypted attachments"
+        },
+        "medidas": {
+          "es": "Consentimiento revocado y aplicación bloqueada. Los mensajes ya salieron",
+          "en": "Consent revoked and app blocked. The messages are already out"
+        }
+      },
+      "tipo": [
+        "confidencialidad"
+      ],
+      "autoridad": "notificar",
+      "afectados": "comunicar",
+      "cert": "nadie",
+      "plazo": "constancia",
+      "explica": {
+        "es": "Son pocas personas, pero hay datos de salud e IBAN en manos de un atacante: riesgo alto. Se notifica y se avisa a la plantilla para que vigile sus cuentas. El número de afectados no decide solo: pesan más el tipo de dato y quién lo tiene.",
+        "en": "Few people, but an attacker holds health data and IBANs: high risk. It is notified and staff are told so they can watch their accounts. The number of people does not decide on its own: the kind of data and who holds it weigh more."
+      },
+      "normas": [
+        "33.1",
+        "34",
+        "computo"
+      ]
+    },
+    {
+      "id": "N-05",
+      "caso": null,
+      "rol": "responsable",
+      "titulo": {
+        "es": "Lista de conductores enviada a la empresa equivocada",
+        "en": "Driver list sent to the wrong company"
+      },
+      "resumen": {
+        "es": "Tráfico envía la hoja de turnos a una empresa de trabajo temporal con la que ya trabaja, en vez de a la suya propia.",
+        "en": "The transport team sends the shift sheet to a temp agency they already work with, instead of to their own depot."
+      },
+      "ocurrio": "2026-11-04T16:20",
+      "constancia": "2026-11-04T17:05",
+      "cronologia": [
+        [
+          "2026-11-04T16:20",
+          {
+            "es": "Sale el correo con la hoja adjunta",
+            "en": "The email with the sheet goes out"
+          }
+        ],
+        [
+          "2026-11-04T17:05",
+          {
+            "es": "La agencia avisa del error; Tráfico lo confirma",
+            "en": "The agency reports the mistake; the transport team confirms it"
+          }
+        ],
+        [
+          "2026-11-04T17:40",
+          {
+            "es": "La agencia confirma por escrito que lo ha borrado y no lo ha reenviado",
+            "en": "The agency confirms in writing that it deleted it and did not forward it"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Nombre y teléfono de empresa",
+          "en": "Name and work phone number"
+        },
+        "personas": {
+          "es": "14 conductores",
+          "en": "14 drivers"
+        },
+        "proteccion": {
+          "es": "Hoja sin contraseña",
+          "en": "Sheet without a password"
+        },
+        "medidas": {
+          "es": "Borrado confirmado por escrito por un destinatario conocido y con contrato en vigor",
+          "en": "Deletion confirmed in writing by a known recipient with a contract in force"
+        }
+      },
+      "tipo": [
+        "confidencialidad"
+      ],
+      "autoridad": "registro",
+      "afectados": "no",
+      "cert": "nadie",
+      "plazo": "ninguno",
+      "explica": {
+        "es": "Alguien sin permiso recibió datos personales, así que es una brecha de confidencialidad. Pero son datos poco sensibles, de 14 personas, los recibió un tercero de confianza y consta por escrito que los borró: el riesgo es improbable. Registro interno y una lección para evitar el siguiente despiste.",
+        "en": "Someone without permission received personal data, so it is a confidentiality breach. But the data is not very sensitive, about 14 people, went to a trusted third party and there is written proof of deletion: a risk is unlikely. Internal register, and a lesson to avoid the next slip."
+      },
+      "normas": [
+        "33.5",
+        "edpb"
+      ]
+    },
+    {
+      "id": "N-06",
+      "caso": null,
+      "rol": "responsable",
+      "titulo": {
+        "es": "Ransomware en el servidor de albaranes, con copia buena",
+        "en": "Ransomware on the delivery note server, with a good backup"
+      },
+      "resumen": {
+        "es": "Un cifrador deja inservible el servidor de albaranes de madrugada. A mediodía vuelve a funcionar desde la copia.",
+        "en": "An encryptor takes down the delivery note server overnight. By midday it is running again from the backup."
+      },
+      "ocurrio": "2026-11-05T03:15",
+      "constancia": "2026-11-05T09:20",
+      "cronologia": [
+        [
+          "2026-11-05T03:15",
+          {
+            "es": "Se cifran los ficheros del servidor",
+            "en": "The server files are encrypted"
+          }
+        ],
+        [
+          "2026-11-05T09:20",
+          {
+            "es": "El SOC confirma que los albaranes contienen datos personales",
+            "en": "The SOC confirms the delivery notes hold personal data"
+          }
+        ],
+        [
+          "2026-11-05T12:30",
+          {
+            "es": "Servicio restaurado entero desde la copia de las 02:00",
+            "en": "Service fully restored from the 02:00 backup"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Nombre y dirección de entrega",
+          "en": "Name and delivery address"
+        },
+        "personas": {
+          "es": "Unos 2 100 destinatarios",
+          "en": "About 2,100 recipients"
+        },
+        "proteccion": {
+          "es": "La aplicación ya guardaba los albaranes cifrados; la clave está en otro sistema que no se ha tocado",
+          "en": "The application already stored the delivery notes encrypted; the key is on another system that was not touched"
+        },
+        "medidas": {
+          "es": "Registros de salida completos y revisados: no salió nada. Tres horas de retraso en el reparto, sin entregas perdidas",
+          "en": "Complete outbound logs reviewed: nothing left. Three hours of delivery delay, no missed deliveries"
+        }
+      },
+      "tipo": [
+        "disponibilidad"
+      ],
+      "autoridad": "registro",
+      "afectados": "no",
+      "cert": "nadie",
+      "plazo": "ninguno",
+      "explica": {
+        "es": "Los datos no estuvieron disponibles unas horas: es una brecha de disponibilidad. El atacante solo pudo ver contenido ya cifrado, los registros completos descartan que saliera nada y la copia funcionó. Sin riesgo probable para las personas, se documenta y no se notifica. Cambia un solo hecho, como no tener copia o no poder descartar la salida de datos, y la respuesta cambia.",
+        "en": "The data was unavailable for a few hours: it is an availability breach. The attacker could only see content that was already encrypted, complete logs rule out anything leaving and the backup worked. With no likely risk to people, it is documented and not notified. Change a single fact, such as having no backup or being unable to rule out data leaving, and the answer changes."
+      },
+      "normas": [
+        "33.5",
+        "edpb"
+      ]
+    },
+    {
+      "id": "N-07",
+      "caso": null,
+      "rol": "responsable",
+      "titulo": {
+        "es": "Un excomercial se lleva la agenda de contactos",
+        "en": "A former sales rep takes the contact list"
+      },
+      "resumen": {
+        "es": "Un comercial que ya no trabaja en la empresa descargó la agenda de contactos en su último día y la usa para ofrecer los servicios de la competencia.",
+        "en": "A sales rep who no longer works at the company downloaded the contact list on their last day and is using it to offer a competitor's services."
+      },
+      "ocurrio": "2026-11-02T18:12",
+      "constancia": "2026-11-05T10:15",
+      "cronologia": [
+        [
+          "2026-11-02T18:12",
+          {
+            "es": "Descarga de la agenda desde el CRM",
+            "en": "The contact list is downloaded from the CRM"
+          }
+        ],
+        [
+          "2026-11-04T12:00",
+          {
+            "es": "Un cliente se queja de una llamada de la competencia",
+            "en": "A customer complains about a call from a competitor"
+          }
+        ],
+        [
+          "2026-11-05T10:15",
+          {
+            "es": "Los registros del CRM confirman la descarga y su contenido",
+            "en": "The CRM logs confirm the download and its content"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Nombre, cargo, correo y teléfono de empresa de los contactos",
+          "en": "Contacts' name, job title, work email and work phone"
+        },
+        "personas": {
+          "es": "310 contactos de empresas clientes",
+          "en": "310 contacts at client companies"
+        },
+        "proteccion": {
+          "es": "Ninguna: exportado en claro",
+          "en": "None: exported in clear text"
+        },
+        "medidas": {
+          "es": "Requerimiento legal enviado, sin respuesta. El fichero sigue en su poder",
+          "en": "Legal demand sent, no reply. They still have the file"
+        }
+      },
+      "tipo": [
+        "confidencialidad"
+      ],
+      "autoridad": "notificar",
+      "afectados": "no",
+      "cert": "nadie",
+      "plazo": "constancia",
+      "explica": {
+        "es": "El fichero está en manos de alguien que ya lo usa sin permiso y no responde: no se puede decir que el riesgo sea improbable, así que se notifica. Pero son datos profesionales y lo esperable son llamadas comerciales: el riesgo no es alto y no hace falta comunicarlo a cada contacto. Notificar y comunicar son dos decisiones con dos umbrales.",
+        "en": "The file is held by someone who is already using it without permission and does not reply: you cannot say a risk is unlikely, so it is notified. But the data is professional and sales calls are the likely outcome: the risk is not high and there is no need to tell each contact. Notifying and communicating are two decisions with two thresholds."
+      },
+      "normas": [
+        "33.1",
+        "34",
+        "edpb"
+      ]
+    },
+    {
+      "id": "N-08",
+      "caso": "T4-02",
+      "rol": "responsable",
+      "titulo": {
+        "es": "Web shell en el portal: se llevan la tabla de contraseñas",
+        "en": "Web shell on the portal: the password table is taken"
+      },
+      "resumen": {
+        "es": "Por el web shell de SRV-WEB01 el atacante leyó la tabla de cuentas del portal de clientes.",
+        "en": "Through the SRV-WEB01 web shell the attacker read the customer portal's accounts table."
+      },
+      "ocurrio": "2026-11-05T08:53",
+      "constancia": "2026-11-06T13:05",
+      "cronologia": [
+        [
+          "2026-11-05T08:53",
+          {
+            "es": "El web shell descarga una segunda fase",
+            "en": "The web shell downloads a second stage"
+          }
+        ],
+        [
+          "2026-11-05T08:55",
+          {
+            "es": "Alerta y aislamiento del servidor",
+            "en": "Alert and server isolation"
+          }
+        ],
+        [
+          "2026-11-06T13:05",
+          {
+            "es": "El análisis forense confirma la lectura de la tabla de cuentas",
+            "en": "Forensics confirm the accounts table was read"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Correo y contraseña de acceso al portal",
+          "en": "Portal email and password"
+        },
+        "personas": {
+          "es": "6 350 clientes",
+          "en": "6,350 customers"
+        },
+        "proteccion": {
+          "es": "Contraseñas guardadas como MD5 sin sal",
+          "en": "Passwords stored as unsalted MD5"
+        },
+        "medidas": {
+          "es": "Servidor aislado y sesiones cerradas. Falta forzar el cambio de contraseña",
+          "en": "Server isolated and sessions closed. The password change is still to be forced"
+        }
+      },
+      "tipo": [
+        "confidencialidad"
+      ],
+      "autoridad": "notificar",
+      "afectados": "comunicar",
+      "cert": "nadie",
+      "plazo": "constancia",
+      "explica": {
+        "es": "MD5 sin sal se rompe en minutos: a efectos prácticos, las contraseñas están en claro. Con el correo al lado y la costumbre de repetir contraseña, el atacante puede entrar en otros servicios: riesgo alto. Se notifica y se avisa a los clientes para que la cambien donde la repitan. Con un hash fuerte y sal, la valoración sería otra.",
+        "en": "Unsalted MD5 breaks in minutes: for practical purposes the passwords are in clear text. With the email next to it and people reusing passwords, the attacker can get into other services: high risk. It is notified and customers are told to change it wherever they reuse it. With a strong salted hash the assessment would be different."
+      },
+      "normas": [
+        "33.1",
+        "34",
+        "cifrado"
+      ]
+    },
+    {
+      "id": "N-09",
+      "caso": null,
+      "rol": "encargado",
+      "titulo": {
+        "es": "Fallo en el portal que Norte Logística presta a un ayuntamiento",
+        "en": "Flaw in the portal Norte Logística runs for a town council"
+      },
+      "resumen": {
+        "es": "Norte Logística reparte comida a domicilio para los servicios sociales del Ayuntamiento de Villaseca del Río (ficticio). Un fallo del portal dejó ver los pedidos de otras personas.",
+        "en": "Norte Logística delivers meals for the social services of the Villaseca del Río council (made up). A portal flaw let people see other people's orders."
+      },
+      "ocurrio": "2026-11-06T09:10",
+      "constancia": "2026-11-06T15:45",
+      "cronologia": [
+        [
+          "2026-11-06T09:10",
+          {
+            "es": "Se publica la versión con el fallo",
+            "en": "The version with the flaw goes live"
+          }
+        ],
+        [
+          "2026-11-06T12:20",
+          {
+            "es": "Una familia avisa de que ve pedidos ajenos",
+            "en": "A family reports seeing other people's orders"
+          }
+        ],
+        [
+          "2026-11-06T15:45",
+          {
+            "es": "El SOC confirma el acceso a datos personales y corrige el fallo",
+            "en": "The SOC confirms personal data was accessed and fixes the flaw"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Nombre, dirección y dieta por motivos médicos",
+          "en": "Name, address and medical diet"
+        },
+        "personas": {
+          "es": "240 personas usuarias",
+          "en": "240 service users"
+        },
+        "proteccion": {
+          "es": "Ninguna: visible con solo cambiar el número de pedido",
+          "en": "None: visible just by changing the order number"
+        },
+        "medidas": {
+          "es": "Fallo corregido y accesos recogidos",
+          "en": "Flaw fixed and access logs collected"
+        },
+        "contexto": {
+          "es": "El servicio está dentro del ENS por contrato. Incidente clasificado con impacto Alto",
+          "en": "The service falls under the ENS by contract. Incident classified as High impact"
+        }
+      },
+      "tipo": [
+        "confidencialidad"
+      ],
+      "autoridad": "responsable",
+      "afectados": "no",
+      "cert": "incibe",
+      "plazo": "ninguno",
+      "explica": {
+        "es": "Los datos son del ayuntamiento: él es el responsable y Norte Logística, la encargada. La encargada informa al responsable sin dilación indebida (art. 33.2), con los hechos que necesita, y es el ayuntamiento quien valora, notifica y comunica. El RGPD no fija horas para ese aviso; el contrato puede hacerlo. Además, una empresa privada que presta servicios a una entidad pública notifica a INCIBE-CERT los incidentes con impacto significativo (ENS, art. 33.7).",
+        "en": "The data belongs to the council: it is the controller and Norte Logística the processor. The processor informs the controller without undue delay (art. 33.2), with the facts it needs, and the council assesses, notifies and communicates. The GDPR sets no hours for that notice; the contract may. Also, a private company providing services to a public body notifies INCIBE-CERT of incidents with a significant impact (ENS, art. 33.7)."
+      },
+      "normas": [
+        "33.2",
+        "ens337"
+      ]
+    },
+    {
+      "id": "N-10",
+      "caso": null,
+      "rol": "publico",
+      "titulo": {
+        "es": "Un ayuntamiento cifrado, sin copia y con los datos publicados",
+        "en": "A town council encrypted, with no backup and its data published"
+      },
+      "resumen": {
+        "es": "Refuerzas unos días el SOC del Ayuntamiento de Robledal de la Vega (ficticio, en Castilla-La Mancha). Un ransomware ha cifrado servicios sociales y el grupo publica una muestra. ¿Qué le toca al ayuntamiento?",
+        "en": "You are helping the SOC of the Robledal de la Vega council (made up, in Castilla-La Mancha) for a few days. Ransomware has encrypted social services and the group publishes a sample. What must the council do?"
+      },
+      "ocurrio": "2026-11-07T02:10",
+      "constancia": "2026-11-07T10:00",
+      "cronologia": [
+        [
+          "2026-11-07T02:10",
+          {
+            "es": "Empieza el cifrado",
+            "en": "Encryption begins"
+          }
+        ],
+        [
+          "2026-11-07T02:40",
+          {
+            "es": "Alerta del EDR; se aísla la red",
+            "en": "EDR alert; the network is isolated"
+          }
+        ],
+        [
+          "2026-11-07T10:00",
+          {
+            "es": "La muestra publicada se comprueba: son expedientes reales",
+            "en": "The published sample is checked: the case files are real"
+          }
+        ]
+      ],
+      "hechos": {
+        "datos": {
+          "es": "Expedientes sociales: discapacidad, ingresos y menores a cargo",
+          "en": "Social case files: disability, income and dependent children"
+        },
+        "personas": {
+          "es": "3 800 vecinos",
+          "en": "3,800 residents"
+        },
+        "proteccion": {
+          "es": "Ninguna",
+          "en": "None"
+        },
+        "medidas": {
+          "es": "Las copias también se cifraron. Servicio parado sin fecha",
+          "en": "The backups were encrypted too. Service down with no date"
+        },
+        "contexto": {
+          "es": "Entidad pública sujeta al ENS. Incidente clasificado con impacto Muy alto",
+          "en": "Public body subject to the ENS. Incident classified as Very high impact"
+        }
+      },
+      "tipo": [
+        "confidencialidad",
+        "disponibilidad"
+      ],
+      "autoridad": "notificar",
+      "afectados": "comunicar",
+      "cert": "ccn",
+      "plazo": "constancia",
+      "explica": {
+        "es": "Datos muy sensibles de personas vulnerables, ya publicados y sin copia: riesgo alto. El ayuntamiento, como responsable, notifica a la AEPD y avisa a los vecinos. Como entidad pública, notifica también al CCN (ENS, art. 33.2), porque el impacto es Alto o superior. En Andalucía, Cataluña y el País Vasco la autoridad de datos del sector público es la autonómica. Las 72 horas empiezan un sábado y no esperan al lunes.",
+        "en": "Very sensitive data about vulnerable people, already published and with no backup: high risk. The council, as controller, notifies the AEPD and tells residents. As a public body it also notifies the CCN (ENS, art. 33.2), because the impact is High or above. In Andalusia, Catalonia and the Basque Country the data authority for the public sector is the regional one. The 72 hours start on a Saturday and do not wait for Monday."
+      },
+      "normas": [
+        "33.1",
+        "34",
+        "ens332",
+        "computo"
+      ]
+    }
+  ]
+}

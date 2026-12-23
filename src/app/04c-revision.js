@@ -9,13 +9,13 @@ const revResp = (id) => S.revisiones[id] || (S.revisiones[id] = { dictamen: null
 const revCerrada = (id) => S.revisiones[id]?.cerrado === true;
 
 /* XP y racha cuentan toda la práctica: tickets, revisiones y la primera ronda diaria del triaje rápido. */
-function entradasXp() {
-  const rapido = Object.entries(S.rapido).map(([d, x]) => ({ nota: x.aciertos * BJ.XP_RAPIDO, cuando: d + 'T12:00:00Z' }));
+function entradasXp(E = S) {
+  const rapido = Object.entries(E.rapido).map(([d, x]) => ({ nota: x.aciertos * BJ.XP_RAPIDO, cuando: d }));
   // Cada pregunta al N2 resta XP a su ticket (nunca nota); cada mensaje completo suma.
-  const tickets = Object.entries(S.respuestas).map(([id, x]) => (typeof x.nota === 'number' ? { nota: Math.max(0, x.nota - BJ.COSTE_N2 * (S.n2[id]?.length || 0)), cuando: x.cuando } : x));
-  const mensajes = Object.values(S.mensajes).flatMap((m) => (m.ok || []).map(() => ({ nota: BJ.XP_MENSAJE, cuando: m.cuando })));
-  const defensas = Object.values(S.defensas).filter((d) => d.ok?.length === BJ.PREGUNTAS_DEF.length).map((d) => ({ nota: BJ.XP_DEFENSA, cuando: d.cuando }));
-  return [...tickets, ...Object.values(S.revisiones), ...rapido, ...mensajes, ...defensas];
+  const tickets = Object.entries(E.respuestas).map(([id, x]) => (typeof x.nota === 'number' ? { nota: Math.max(0, x.nota - BJ.COSTE_N2 * (E.n2[id]?.length || 0)), cuando: x.cuando } : x));
+  const mensajes = Object.values(E.mensajes).flatMap((m) => (m.ok || []).map(() => ({ nota: BJ.XP_MENSAJE, cuando: m.cuando })));
+  const defensas = Object.values(E.defensas).filter((d) => d.ok?.length === BJ.PREGUNTAS_DEF.length).map((d) => ({ nota: BJ.XP_DEFENSA, cuando: d.cuando }));
+  return [...tickets, ...Object.values(E.revisiones), ...Object.values(E.avisos), ...rapido, ...mensajes, ...defensas];
 }
 const cazados = () => REVISION.casos.filter((c) => c.error !== null && revCerrada(c.id) && S.revisiones[c.id].dictamen === 'rechazar').length;
 const rapidoPerfecto = () => Object.values(S.rapido).some((x) => x.total === BJ.RAPIDO_N && x.aciertos === x.total);
@@ -204,5 +204,16 @@ function modosHtml() {
         <p>${esc(bloqueado ? T('modo_rap_bloq') : hoy ? T('modo_rap_hecho', { a: hoy.aciertos, b: hoy.total }) : pendientes ? T('modo_rap_pend', { n: pendientes }) : T('modo_rap_txt'))}</p></div>${ic('chevron-right', 'modo-fl')}</a>
       <a class="modo modo-rev" data-entra href="#revision"><span class="modo-ic" aria-hidden="true">${ic('bot')}</span><div><p class="etq">${esc(T('modo_rev_ante'))}</p><h3>${esc(T('rev_corto'))}</h3>
         <p>${esc(T('modo_rev_txt', { a: hechas, b: REVISION.casos.length }))}</p></div>${ic('chevron-right', 'modo-fl')}</a>
+      <a class="modo modo-avi" data-entra href="#avisos"><span class="modo-ic" aria-hidden="true">${ic('landmark')}</span><div><p class="etq">${esc(T('modo_avi_ante'))}</p><h3>${esc(T('av_corto'))}</h3>
+        <p>${esc(T('modo_avi_txt', { a: avisosHechos(), b: AVISOS.casos.length }))}</p></div>${ic('chevron-right', 'modo-fl')}</a>
+      <a class="modo modo-plan" data-entra href="#plan"><span class="modo-ic" aria-hidden="true">${ic('calendar-days')}</span><div><p class="etq">${esc(T('modo_plan_ante'))}</p><h3>${esc(T('pl_corto'))}</h3>
+        <p>${esc(textoModoPlan())}</p></div>${ic('chevron-right', 'modo-fl')}</a>
     </div>`;
+}
+function textoModoPlan() {
+  const s = proximaSesion();
+  if (!S.plan) return T('modo_plan_txt');
+  if (!s) return T('pl_todo');
+  const f = S.plan.fechas[s.id];
+  return T(f < hoyLocal() ? 'modo_plan_tarde' : f === hoyLocal() ? 'modo_plan_hoy' : 'modo_plan_sig', { s: nombreSesion(s), f: fechaTxt(f) });
 }

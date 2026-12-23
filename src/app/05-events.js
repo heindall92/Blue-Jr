@@ -8,8 +8,8 @@ function pintar() {
   document.body.classList.toggle('en-portada', r.vista === 'turnos');
   if (r.vista === 'turno') { UI.ultimoTurno = r.turno; escribir('bluejr-ultimo', r.turno); }
   const main = $('#main');
-  main.innerHTML = `<div class="vista">${r.vista === 'turno' ? vTurno(r.turno) : r.vista === 'historial' ? vHistorial() : r.vista === 'revision' ? vRevision() : r.vista === 'rapido' ? vRapido() : vTurnos()}</div>`;
-  const titulo = r.vista === 'turno' ? `${T('turno_n', { n: r.turno.slice(1) })} · ${diaDe(turnoDe(r.turno))}` : r.vista === 'historial' ? T('nav_historial') : r.vista === 'revision' ? T('rev_corto') : r.vista === 'rapido' ? T('rap_titulo') : T('nav_turnos');
+  main.innerHTML = `<div class="vista">${r.vista === 'turno' ? vTurno(r.turno) : r.vista === 'historial' ? vHistorial() : r.vista === 'revision' ? vRevision() : r.vista === 'rapido' ? vRapido() : r.vista === 'avisos' ? vAvisos() : r.vista === 'plan' ? vPlan() : vTurnos()}</div>`;
+  const titulo = r.vista === 'turno' ? `${T('turno_n', { n: r.turno.slice(1) })} · ${diaDe(turnoDe(r.turno))}` : r.vista === 'historial' ? T('nav_historial') : r.vista === 'revision' ? T('rev_corto') : r.vista === 'rapido' ? T('rap_titulo') : r.vista === 'avisos' ? T('av_corto') : r.vista === 'plan' ? T('pl_corto') : T('nav_turnos');
   document.title = `${titulo} · Blue-Jr`;
   $('.saltar').textContent = T('saltar');
   // La entrada solo se reproduce al cambiar de vista (y al arrancar), no en cada repintado.
@@ -96,6 +96,17 @@ document.addEventListener('click', (e) => {
   }
   if ('enviarRev' in d) return enviarRevision();
   if (d.revRepetir) { const r = revResp(d.revRepetir); delete r.cerrado; delete r.nota; guardar(); $('#rinforme').innerHTML = panelInforme(REV[d.revRepetir]); pintarLateral(); return $('[data-dictamen]')?.focus(); }
+  if (d.aviso) return abrirAviso(d.aviso);
+  if (d.av) return elegirAviso(d.av, d.v);
+  if ('avEnviar' in d) return enviarAviso();
+  if (d.avRepetir) return repetirAviso(d.avRepetir);
+  if ('avNota' in d) return descargar(`bluejr-${UI.aviso.toLowerCase()}-nota-dpd.md`, notaDpdMd(AVI[UI.aviso]), 'text/markdown;charset=utf-8');
+  if (d.dia) return elegirDia(d.dia, b.closest('.plan-lista') ? '#dia-t' : undefined);
+  if (d.mes) return cambiarMes(+d.mes);
+  if ('planHoy' in d) return replanificar();
+  if ('planIcs' in d) return exportarIcs();
+  if ('planRehacer' in d) { $('.plan-rej').innerHTML = formPlan(); $('.plan-rej').className = ''; $('.plan-tarde')?.remove(); return $('#f-plan input')?.focus(); }
+  if (d.planIr) return abrirItem(d.planIr);
   if (d.rapido) return responderRapido(d.rapido);
   if ('rapidoSig' in d) return siguienteRapido();
   if ('rapidoOtra' in d) { nuevaRonda(); repintarRapido(); return $('[data-rapido]')?.focus(); }
@@ -125,17 +136,20 @@ document.addEventListener('click', (e) => {
     pintar(); return $('[data-veredicto]')?.focus();
   }
   if (d.guardarRelevo) { S.relevos[d.guardarRelevo] = $('#relevo').value.slice(0, BJ.LIMITES.relevo); guardar(); return avisar(T('relevo_guardado')); }
-  if ('exportarMd' in d) return descargar(`bluejr-historial-${new Date().toISOString().slice(0, 10)}.md`, historialMd(), 'text/markdown;charset=utf-8');
-  if ('exportarJson' in d) return descargar(`bluejr-copia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'bluejr', version: VERSION, ...S }, null, 2), 'application/json');
+  if ('exportarMd' in d) return descargar(`bluejr-historial-${hoyLocal()}.md`, historialMd(), 'text/markdown;charset=utf-8');
+  if ('exportarJson' in d) return descargar(`bluejr-copia-${hoyLocal()}.json`, JSON.stringify({ app: 'bluejr', version: VERSION, ...S }, null, 2), 'application/json');
   if (d.defP) { UI.defP = d.defP; UI.defRevisado = null; repintarDefiende(); return $(`[data-def-p="${d.defP}"]`)?.focus(); }
   if ('defRevisar' in d) return revisarDefensa();
   if (d.star) return exportarStar([d.star]);
   if ('starTodas' in d) return exportarStar(Object.keys(CASOS).filter(cerrado));
   if ('imprimir' in d) return imprimirHistorial();
-  if ('importar' in d) return $('#archivo').click();
+  if ('importar' in d) return abrirImportar();
+  if ('elegirArchivo' in d) return $('#archivo').click();
+  if ('importarYa' in d) return aplicarCopia();
+  if ('deshacer' in d) return deshacerEstado();
   if ('borrar' in d) {
     if (!UI.borrarArmado) { UI.borrarArmado = true; b.lastChild.textContent = T('borrar_confirmar'); setTimeout(() => { UI.borrarArmado = false; if (document.contains(b)) b.lastChild.textContent = T('borrar'); }, 4000); return; }
-    UI.borrarArmado = false; S = BJ.sanearEstado(null, CASOS, REV_INDICE); UI.rapido = null; guardar(); pintar(); return avisar(T('borrado'));
+    UI.borrarArmado = false; return sustituirEstado(sanear(null), T('borrado'));
   }
 });
 
@@ -164,17 +178,15 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('submit', (e) => {
+  if (e.target.id === 'f-plan') { e.preventDefault(); return crearPlan(e.target); }
   if (e.target.id === 'f-perfil') { S.perfil.nombre = String(new FormData(e.target).get('nombre') || '').trim().slice(0, BJ.LIMITES.nombre); guardar(); pintarLateral(); }
 });
 
-$('#archivo').addEventListener('change', async (e) => {
-  const f = e.target.files[0]; e.target.value = '';
-  if (!f) return;
-  if (f.size > 2 * 1024 * 1024) return avisar(T('import_error'));
-  const r = BJ.safeParse(await f.text());
-  if (!r.ok || !r.valor || r.valor.app !== 'bluejr') return avisar(T('import_error'));
-  S = BJ.sanearEstado(r.valor, CASOS, REV_INDICE); UI.rapido = null; guardar(); pintar();
-  avisar(T('importado', { n: Object.values(S.respuestas).filter((x) => x.cerrado).length }));
+$('#archivo').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; leerCopia(f); });
+document.addEventListener('change', (e) => {
+  if (e.target.dataset?.mover) return moverSesion(e.target.dataset.mover, e.target.value);
+  const f = e.target.closest?.('#f-plan');
+  if (f) { const d = new FormData(f); if (d.get('desde')) $('#plan-fin').textContent = finPlan(String(d.get('desde')), d.getAll('dia').map(Number)); }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -212,6 +224,17 @@ document.addEventListener('keydown', (e) => {
       $('#rinforme').innerHTML = panelInforme(REV[UI.rev]);
       return $(`[data-${k}="${v}"]`)?.focus();
     }
+  }
+  if (e.target.dataset?.av && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+    e.preventDefault();
+    const grupo = $$(`[data-av="${e.target.dataset.av}"]`);
+    const sig = grupo[(grupo.indexOf(e.target) + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + grupo.length) % grupo.length];
+    return elegirAviso(sig.dataset.av, sig.dataset.v);
+  }
+  // Calendario: flechas por días y semanas; Re Pág y Av Pág, por meses.
+  if (e.target.closest?.('.pcal__grid') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const salto = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, PageUp: -28, PageDown: 28 }[e.key];
+    if (salto) { e.preventDefault(); return elegirDia(masDias(e.target.dataset.dia, salto)); }
   }
   if (enCampo || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
   if (ruta().vista === 'rapido' && UI.rapido && !UI.rapido.fin) {

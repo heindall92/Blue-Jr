@@ -91,3 +91,14 @@ test('GitHub Pages: index.html es la aplicación (en main y en dist/) y no queda
     assert.doesNotMatch(readFileSync(join(ROOT, f), 'utf8'), viejo, `${f} apunta a una dirección vieja`);
   }
 });
+
+test('Pin UI: cada componente adaptado lleva su cabecera y NOTICE recoge la licencia MIT', () => {
+  const notice = readFileSync(join(ROOT, 'NOTICE'), 'utf8');
+  assert.match(notice, /Pin UI/); assert.match(notice, /MIT License/);
+  for (const f of ['src/styles/pinui.css', 'src/app/04g-plan.js', 'src/app/04h-copia.js']) assert.match(readFileSync(join(ROOT, f), 'utf8'), /Adapted from Pin UI \(MIT\)/, f);
+  for (const k of ['calendar-card', 'task-card', 'dynamic-drop-zone']) assert.ok(notice.includes(k), k);
+});
+
+test('CI: el sistema está fijado a una versión que admite Playwright', () => {
+  for (const f of ['ci', 'pages']) assert.doesNotMatch(readFileSync(join(ROOT, `.github/workflows/${f}.yml`), 'utf8'), /runs-on: ubuntu-latest/, f);
+});
