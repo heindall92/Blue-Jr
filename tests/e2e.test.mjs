@@ -166,6 +166,7 @@ test('historial: exporta Markdown con el ticket y la copia JSON se puede importa
   const dir = mkdtempSync(join(tmpdir(), 'bj-'));
   writeFileSync(join(dir, 'copia.json'), copia);
   await p.setInputFiles('#archivo', join(dir, 'copia.json'));
+  await p.click('[data-importar-ya]');
   await p.waitForFunction(() => /1\/40/.test(document.querySelector('.kpis').textContent));
   assert.deepEqual(p.fallos, []);
   await p.context().close();
@@ -177,10 +178,12 @@ test('importación hostil: JSON roto, prototipo contaminado y HTML no ejecutan n
   const dir = mkdtempSync(join(tmpdir(), 'bj-'));
   writeFileSync(join(dir, 'roto.json'), '{"app":"bluejr", roto');
   await p.setInputFiles('#archivo', join(dir, 'roto.json'));
-  await p.waitForSelector('.toast');
+  await p.waitForSelector('.pdz--error');
+  assert.match(await p.textContent('.imp-error'), /no es una copia válida/);
   const malo = { app: 'bluejr', __proto__: { contaminado: 1 }, perfil: { nombre: '<img src=x onerror="window.__xss=1">' }, respuestas: { 'T1-01': { veredicto: 'vp', accion: 'cerrar', cerrado: true, ticket: '<script>window.__xss=2</script>', campos: { ip: '"><svg onload=window.__xss=3>' } } } };
   writeFileSync(join(dir, 'malo.json'), JSON.stringify(malo).replace('"perfil"', '"__proto__":{"contaminado":1},"perfil"'));
   await p.setInputFiles('#archivo', join(dir, 'malo.json'));
+  await p.click('[data-importar-ya]');
   await p.waitForFunction(() => /1\/40/.test(document.querySelector('.kpis').textContent));
   await ir(p, 'T1');
   await p.waitForTimeout(200);
@@ -427,9 +430,9 @@ test('historial: insignias ganadas y pendientes', async () => {
   const c = INDICE['T1-01'];
   await p.addInitScript(([id, r]) => { if (!localStorage.getItem('bluejr-v1')) localStorage.setItem('bluejr-v1', JSON.stringify({ respuestas: { [id]: { ...r, cerrado: true, cuando: new Date().toISOString() } } })); }, [c.id, respuestaPerfecta(c)]);
   await ir(p, 'historial');
-  assert.equal(await p.locator('.insignias li').count(), 11);
+  assert.equal(await p.locator('.insignias li').count(), 12);
   assert.equal(await p.locator('.insignias li.ok').count(), 2, 'primer ticket y ticket perfecto');
-  assert.match(await p.textContent('.insignias-p .pildora'), /2 de 11/);
+  assert.match(await p.textContent('.insignias-p .pildora'), /2 de 12/);
   await p.context().close();
 });
 

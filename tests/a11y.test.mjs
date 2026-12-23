@@ -15,7 +15,18 @@ async function auditar(p, donde, contexto = 'document') {
   await p.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
   await p.addScriptTag({ path: AXE });
   const v = await p.evaluate(async ([ctx, reglas]) => {
-    const r = await window.axe.run(ctx === 'document' ? document : document.querySelector(ctx), { runOnly: reglas });
+    const pasar = () => window.axe.run(ctx === 'document' ? document : document.querySelector(ctx), { runOnly: reglas });
+    const r = await pasar();
+    // Una barra fija puede tapar a medias un botón según el desplazamiento. Se repite 150 px más allá: solo cuenta
+    // como pequeño el que lo sigue siendo en las dos posiciones.
+    const tam = r.violations.find((x) => x.id === 'target-size');
+    if (tam) {
+      const y = scrollY; scrollTo(0, y + 150); if (scrollY === y) scrollTo(0, y - 150);
+      const otra = (await pasar()).violations.find((x) => x.id === 'target-size')?.nodes.map((n) => n.target.join(' ')) || [];
+      tam.nodes = tam.nodes.filter((n) => otra.includes(n.target.join(' ')));
+      if (!tam.nodes.length) r.violations = r.violations.filter((x) => x !== tam);
+      scrollTo(0, y);
+    }
     return r.violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
   }, [contexto, REGLAS]);
   assert.deepEqual(v, [], `${donde}\n${v.join('\n')}`);
@@ -32,7 +43,7 @@ for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
       const ctx = await navegador.newContext({ viewport: { width: ancho, height: alto }, colorScheme: tema, locale: 'es-ES', bypassCSP: true }); // solo para inyectar axe
       const p = await ctx.newPage();
       await p.addInitScript((s) => { localStorage.setItem('bluejr-v1', JSON.stringify(s)); }, ESTADO);
-      for (const h of ['turnos', 'T1', 'historial', 'revision', 'rapido']) {
+      for (const h of ['turnos', 'T1', 'historial', 'revision', 'rapido', 'avisos', 'plan']) {
         await p.goto(`${URL_APP}?test#${h}`); await p.waitForSelector('.vista');
         if (await p.getAttribute('html', 'data-theme') !== tema) await p.click('[data-tema] >> visible=true'); // la carga empieza en claro
         await auditar(p, `${h} ${ancho} ${tema}`);
@@ -74,6 +85,28 @@ for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
       await p.goto(`${URL_APP}?test#rapido`); await p.waitForSelector('.rap-ops');
       await p.click('[data-rapido="escalar"]');
       await auditar(p, `triaje rápido ${ancho} ${tema}`);
+      // Brechas y avisos: propuesta fallada, con la línea de las 72 horas.
+      await p.goto(`${URL_APP}?test#avisos`); await p.waitForSelector('.vista');
+      if (await p.getAttribute('html', 'data-theme') !== tema) await p.click('[data-tema] >> visible=true');
+      if (ancho < 900) await p.click('[data-panel="ticket"]');
+      for (const [k, v] of [['tipo', 'confidencialidad'], ['autoridad', 'registro'], ['afectados', 'no'], ['cert', 'nadie'], ['plazo', 'laborables']]) await p.click(`[data-av="${k}"][data-v="${v}"]`);
+      await auditar(p, `aviso relleno ${ancho} ${tema}`);
+      await p.click('[data-av-enviar]');
+      await auditar(p, `aviso corregido ${ancho} ${tema}`);
+      // Mi plan con sesiones atrasadas, y la importación vacía, con error y con la comparación.
+      await p.goto(`${URL_APP}?test#plan`); await p.waitForSelector('#f-plan');
+      if (await p.getAttribute('html', 'data-theme') !== tema) await p.click('[data-tema] >> visible=true');
+      await p.click('#f-plan [type=submit]');
+      await p.evaluate(() => { const x = window.__BJ__; x.S().plan.fechas['T1-a'] = '2026-01-05'; x.pintar(); });
+      await auditar(p, `plan ${ancho} ${tema}`);
+      await p.goto(`${URL_APP}?test#historial`); await p.waitForSelector('.vista');
+      if (await p.getAttribute('html', 'data-theme') !== tema) await p.click('[data-tema] >> visible=true');
+      await p.click('[data-importar]'); await auditar(p, `importar ${ancho} ${tema}`, '#dlg-importar');
+      const soltar = (texto) => p.setInputFiles('#archivo', { name: 'copia.json', mimeType: 'application/json', buffer: Buffer.from(texto) });
+      await soltar('roto'); await p.waitForSelector('.pdz--error'); await auditar(p, `importar con error ${ancho} ${tema}`, '#dlg-importar');
+      await soltar('{"app":"bluejr"}'); await p.waitForSelector('[data-importar-ya]'); await auditar(p, `comparar copia ${ancho} ${tema}`, '#dlg-importar');
+      await p.click('[data-importar-ya]'); await auditar(p, `deshacer ${ancho} ${tema}`);
+      await p.click('.toast [data-accion-aviso]');
       // Diálogos.
       await p.goto(`${URL_APP}?test#T1`); await p.waitForSelector('.vista');
       await p.click('[data-ayuda] >> visible=true');

@@ -7,11 +7,10 @@ const cerradas = () => Object.fromEntries(Object.entries(S.respuestas).filter(([
 const sevChip = (s) => `<span class="sev sev-${s}">${esc(T('sev.' + s))}</span>`;
 
 /* ---------- Inicio: portada ---------- */
-const hoyIso = () => new Date().toISOString().slice(0, 10);
 function vTurnos() {
   const resp = cerradas();
   const h = BJ.historial(TURNOS, resp);
-  const hoy = Object.values(S.respuestas).filter((r) => r.cerrado && r.cuando?.slice(0, 10) === hoyIso()).length;
+  const hoy = Object.values(S.respuestas).filter((r) => r.cerrado && r.cuando && BJ.diaLocal(r.cuando) === hoyLocal()).length;
   const sig = TURNOS.find((t) => !BJ.resumenTurno(t, resp).completo);
   const quedan = h.total - h.tickets;
   // El progreso de la semana abre la entradilla; el título es la marca, con Blue-Jr en el color del acento.
@@ -228,7 +227,7 @@ function vHistorial() {
       <section class="panel" data-entra aria-labelledby="comp-t"><h2 id="comp-t" class="panel-t">${ic('target')}${esc(T('competencias_titulo'))}</h2><p class="nota">${esc(T('competencias_nota'))}</p><ul class="competencias">${comp}</ul></section>
       <section class="panel" data-entra aria-labelledby="ht-t"><h2 id="ht-t" class="panel-t">${ic('calendar-clock')}${esc(T('turnos_titulo'))}</h2><ul class="hist-turnos">${turnos}</ul>
         <h2 class="panel-t sep">${ic('archive')}${esc(T('datos_titulo'))}</h2>
-        <div class="acciones-datos"><button type="button" class="btn" data-exportar-md>${ic('download')}${esc(T('exportar_md'))}</button><button type="button" class="btn sec" data-exportar-json>${ic('download')}${esc(T('exportar_json'))}</button><button type="button" class="btn sec" data-importar>${ic('upload')}${esc(T('importar'))}</button><button type="button" class="btn peligro" data-borrar>${ic('rotate-ccw')}${esc(UI.borrarArmado ? T('borrar_confirmar') : T('borrar'))}</button></div>
+        <div class="acciones-datos"><button type="button" class="btn" data-exportar-md>${ic('download')}${esc(T('exportar_md'))}</button><button type="button" class="btn sec" data-exportar-json>${ic('download')}${esc(T('exportar_json'))}</button><button type="button" class="btn sec" data-importar>${ic('upload')}${esc(T('importar'))}</button><button type="button" class="btn peligro" data-borrar>${ic('rotate-ccw')}${esc(UI.borrarArmado ? T('borrar_confirmar') : T('borrar'))}</button>${UI.antes ? `<button type="button" class="btn sec" data-deshacer>${ic('undo-2')}${esc(T('deshacer_cambio'))}</button>` : ''}</div>${UI.antes ? `<p class="nota">${esc(T('deshacer_nota'))}</p>` : ''}
         <h2 class="panel-t sep">${ic('mic')}${esc(T('def_titulo'))}</h2>
         <p class="nota">${esc(T('star_nota'))}</p>
         <div class="acciones-datos"><button type="button" class="btn" data-star-todas${tickets.length ? '' : ' disabled'}>${ic('star')}${esc(T('star_todas'))}</button><button type="button" class="btn sec" data-imprimir${tickets.length ? '' : ' disabled'}>${ic('printer')}${esc(T('imprimir'))}</button></div>
@@ -271,6 +270,12 @@ function historialMd() {
       for (const tipo of BJ.TIPOS_MENSAJE) if (m?.ok?.includes(tipo) && m[tipo]?.trim()) o.push(`**${T('com_tipo.' + tipo)}**`, '', ...m[tipo].trim().split('\n').map((l) => '> ' + l), '');
     }
     if (S.relevos[t.id]) o.push(`**${T('relevo')}**`, '', ...S.relevos[t.id].trim().split('\n').map((l) => '> ' + l), '');
+  }
+  const avisos = AVISOS.casos.filter((c) => avisoCerrado(c.id));
+  if (avisos.length) {
+    o.push(`## ${T('av_corto')}`, '', `| ${es ? 'Expediente' : 'Case file'} | ${T('av_crit.autoridad')} | ${T('av_crit.afectados')} | ${T('nota_media')} |`, '|---|---|---|---|');
+    for (const c of avisos) o.push(`| ${c.id} · ${L(c.titulo)} | ${nombreAviso(c, 'autoridad', S.avisos[c.id].autoridad)} | ${nombreAviso(c, 'afectados', S.avisos[c.id].afectados)} | ${S.avisos[c.id].nota} |`);
+    o.push('');
   }
   return o.join('\n');
 }

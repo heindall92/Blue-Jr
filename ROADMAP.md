@@ -47,9 +47,13 @@ Sale de la [investigación de noviembre de 2026](docs/investigacion-juniors.md).
 - [x] Historial imprimible de una página A4 por turno con tickets, sin librerías: la hoja de impresión del navegador.
 - Aceptación cumplida: el mismo archivo de ejemplo (`tests/fixtures/historias-blue-jr.json`, generado por `scripts/ejemplo-star.mjs`) se prueba en los dos repositorios; aquí, que es lo que genera el motor y que las 80 historias posibles (40 casos × 2 idiomas) caben en lo que acepta Astrolabio; allí, el saneado sin pérdidas y la importación e2e. El PDF se verifica con `pdfinfo` (páginas y A4) y `pdftotext` (un turno por página) en la CI.
 
-## 0.7.0 · Contexto español
+## 0.7.0 · Contexto español (hecho)
 
-- [ ] Casos con RGPD (brecha de datos personales: aviso al DPD y notificación a la AEPD en 72 horas), ENS e INCIBE-CERT, enlazados con el ecosistema GRC.
+- [x] Brechas y avisos: diez expedientes con RGPD (registro, AEPD en 72 horas y personas afectadas), ENS, INCIBE-CERT y CCN-CERT, y nota para el DPD.
+- [x] Mi plan: catorce sesiones en días reales, con calendario y `.ics`.
+- [x] Importar con comparación, zona de soltar y deshacer.
+- Aceptación cumplida: reglas legales comprobadas entre sí y resueltas con sus fuentes (`tests/avisos.test.mjs`, `docs/fuentes-avisos.md`); ninguna respuesta fija aprueba el conjunto; e2e de punta a punta y axe sin infracciones.
+- Pendiente: revisión de los diez expedientes por un DPD o un abogado, y volver a contrastar las normas si se aprueban el paquete digital europeo o la ley española de NIS2.
 
 ## Más adelante
 

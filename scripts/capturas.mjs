@@ -59,6 +59,12 @@ await captura('comunica-claro.png', { hash: 'T1', caso: 'T1-01', antes: async (p
 await captura('n2-oscuro.png', { tema: 'dark', hash: 'T1', caso: 'T1-04', antes: async (p) => { await p.click('[data-n2="inicio"]'); await p.click('[data-n2="decision"]'); await p.evaluate(() => { document.querySelectorAll('.toast').forEach((t) => t.remove()); const s = document.querySelector('.n2'); scrollTo(0, s.getBoundingClientRect().top + scrollY - 140); }); } });
 await captura('defiende-claro.png', { hash: 'T1', caso: 'T1-02', antes: async (p) => { await p.click('[data-def-p="accion"]'); await p.fill('#def-texto', 'Lo cerré sin escalar porque no había riesgo: desde 198.51.100.23 solo responden 80 y 443, que son públicos a propósito, y no hubo tráfico de aplicación. Escalarlo habría hecho perder tiempo al N2 con ruido.'); await p.click('[data-def-revisar]'); await p.evaluate(() => document.querySelector('.defiende').scrollIntoView({ block: 'start' })); } });
 await captura('pdf-claro.png', { ancho: 794, alto: 1123, hash: 'historial', antes: async (p) => { await p.evaluate(() => { window.print = () => {}; }); await p.click('[data-imprimir]'); await p.emulateMedia({ media: 'print' }); await p.evaluate(() => { document.querySelector('#impresion').style.padding = '48px 52px'; }); } });
+const responder = async (p, id, r) => { await p.click(`.cola [data-aviso="${id}"]`); for (const [k, v] of Object.entries(r)) await p.click(`[data-av="${k}"][data-v="${v}"]`); await p.click('[data-av-enviar]'); };
+const quitarAvisos = (p) => p.evaluate(() => { document.querySelectorAll('.toast').forEach((t) => t.remove()); scrollTo(0, 0); });
+await captura('avisos-claro.png', { hash: 'avisos', antes: async (p) => { await responder(p, 'N-01', { tipo: 'confidencialidad', autoridad: 'notificar', afectados: 'comunicar', cert: 'nadie', plazo: 'laborables' }); await quitarAvisos(p); } });
+await captura('avisos-oscuro.png', { tema: 'dark', hash: 'avisos', antes: async (p) => { await responder(p, 'N-10', { tipo: 'confidencialidad', autoridad: 'notificar', afectados: 'comunicar', cert: 'ccn', plazo: 'constancia' }); await quitarAvisos(p); } });
+await captura('plan-claro.png', { hash: 'plan', antes: async (p) => { await p.click('#f-plan [type=submit]'); await quitarAvisos(p); } });
+await captura('importar-oscuro.png', { tema: 'dark', hash: 'historial', antes: async (p) => { await p.click('[data-importar]'); await p.setInputFiles('#archivo', { name: 'bluejr-copia-antigua.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'bluejr', perfil: ESTADO.perfil, respuestas: { 'T1-01': ESTADO.respuestas['T1-01'] } })) }); await p.waitForSelector('[data-importar-ya]'); } });
 await captura('historial-claro.png', { hash: 'historial' });
 await captura('historial-oscuro.png', { tema: 'dark', hash: 'historial' });
 await captura('ingles-claro.png', { lang: 'en' });
@@ -68,5 +74,6 @@ await captura('acento-orquidea.png', { tema: 'dark', acento: 'orquidea', hash: '
 await captura('acento-solar.png', { acento: 'solar', hash: 'historial' });
 await captura('movil-claro.png', { ancho: 390, alto: 844 });
 await captura('movil-oscuro.png', { ancho: 390, alto: 844, tema: 'dark', hash: 'T1', caso: 'T1-04' });
+await captura('movil-avisos.png', { ancho: 390, alto: 844, hash: 'avisos', antes: async (p) => { await p.click('[data-panel="ticket"]'); await p.evaluate(() => { document.querySelector('.seg-movil').scrollIntoView(); scrollBy(0, -80); }); } });
 await captura('movil-en.png', { ancho: 390, alto: 844, lang: 'en', hash: 'T1', caso: 'T1-01', panel: 'ticket' });
 await browser.close();

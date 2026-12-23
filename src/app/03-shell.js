@@ -7,6 +7,8 @@ function ruta() {
   if (h === 'historial') return { vista: 'historial' };
   if (h === 'revision') return { vista: 'revision' };
   if (h === 'rapido') return { vista: 'rapido' };
+  if (h === 'avisos') return { vista: 'avisos' };
+  if (h === 'plan') return { vista: 'plan' };
   return { vista: 'turnos' };
 }
 
@@ -33,7 +35,9 @@ function pintarLateral() {
       <ul>${turnos}</ul>
       <a href="#rapido" data-anim="rayo" style="--i:6" title="${esc(T('rap_titulo'))}"${actual(r.vista === 'rapido')}>${ic('zap')}<span class="txt">${esc(T('rap_titulo'))}</span></a>
       <a href="#revision" data-anim="bot" style="--i:7" title="${esc(T('rev_corto'))}"${actual(r.vista === 'revision')}>${ic('bot')}<span class="txt">${esc(T('rev_corto'))}</span></a>
-      <a href="#historial" data-anim="medalla" style="--i:8" title="${esc(T('nav_historial'))}"${actual(r.vista === 'historial')}>${ic('award')}<span class="txt">${esc(T('nav_historial'))}</span></a>
+      <a href="#avisos" data-anim="edificio" style="--i:8" title="${esc(T('av_corto'))}"${actual(r.vista === 'avisos')}>${ic('landmark')}<span class="txt">${esc(T('av_corto'))}</span></a>
+      <a href="#plan" data-anim="reloj" style="--i:9" title="${esc(T('pl_corto'))}"${actual(r.vista === 'plan')}>${ic('calendar-days')}<span class="txt">${esc(T('pl_corto'))}</span></a>
+      <a href="#historial" data-anim="medalla" style="--i:10" title="${esc(T('nav_historial'))}"${actual(r.vista === 'historial')}>${ic('award')}<span class="txt">${esc(T('nav_historial'))}</span></a>
     </nav>
     <div class="lat-pie">
       <div class="acentos" role="group" aria-label="${esc(T('acento'))}">${ACENTOS.map((a) => `<button type="button" class="acento-b" data-accent-pick="${a}" aria-pressed="${P.accent === a}" title="${esc(T('acentos.' + a))}" aria-label="${esc(T('acentos.' + a))}"></button>`).join('')}</div>
@@ -127,7 +131,7 @@ function panelAyuda(t) {
   if (t === 'glosario') return `<dl class="glosario">${T('glosario').map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const eco = [['rosetta', 'Rosetta Multinorma', 'rosetta_multinorma'], ['studio', 'ENS Compliance Studio', 'grc_ens_compliance_studio'], ['kairos', 'KAIROS', 'kairos'], ['ctem', 'CTEM-Nexus', 'ctem-nexus'], ['adaud', 'ENS AD Auditor', 'ens_ad-auditor'], ['argos', 'ARGOS', 'argos-grc'], ['astrolabio', 'Astrolabio', 'astrolabio']];
   return `<div class="autor"><span class="avatar grande" aria-hidden="true">YR</span><div><b>Yoandy Ramírez Delgado</b><span>${esc(T('acerca_autor_rol'))}</span>
-      <p class="enlaces"><a href="https://github.com/heindall92" rel="noopener" target="_blank">${ic('github')}GitHub</a><a href="mailto:yoandyramirezdelgado@gmail.com">${ic('mail')}yoandyramirezdelgado@gmail.com</a></p></div></div>
+      <p class="enlaces"><a href="https://github.com/heindall92" rel="noopener" target="_blank">${ic('github')}GitHub</a><a href="https://www.linkedin.com/in/yoandyrd92/" rel="noopener" target="_blank">${ic('linkedin')}LinkedIn</a><a href="https://yoandyramirez.com" rel="noopener" target="_blank">${ic('globe')}${esc(T('acerca_portfolio'))}</a><a href="https://profile.hackthebox.com/profile/019c5812-b4ca-7315-b12f-14db6d2b42fa" rel="noopener" target="_blank">${ic('cuboid')}Hack The Box</a><a href="mailto:yoandyramirezdelgado@gmail.com">${ic('mail')}yoandyramirezdelgado@gmail.com</a></p></div></div>
     <h3>${esc(T('acerca_herramienta'))}</h3><p>${esc(T('acerca_version', { v: VERSION }))}</p><p class="nota">${esc(T('acerca_aviso'))}</p>
     <h3>${esc(T('acerca_ecosistema'))}</h3><ul class="eco">${eco.map(([k, n, r]) => `<li><div><b>${esc(n)}</b><span>${esc(T('eco.' + k))}</span></div><a class="btn sec peq" href="https://github.com/heindall92/${r}" rel="noopener" target="_blank">${ic('github')}${esc(T('codigo'))}</a></li>`).join('')}</ul>
     <h3>${esc(T('acerca_dudas'))}</h3><p class="enlaces"><a href="${REPO}/issues/new" rel="noopener" target="_blank">${ic('flag')}${esc(T('acerca_incidencia'))}</a><a href="mailto:yoandyramirezdelgado@gmail.com?subject=Blue-Jr">${ic('send')}${esc(T('acerca_escribir'))}</a></p>`;
@@ -145,10 +149,12 @@ function abrirBusqueda() {
 function buscar(q) {
   const n = BJ.normalizar(q);
   const casa = (t) => !n || BJ.normalizar(t).includes(n);
-  const sec = [['#turnos', T('nav_turnos'), 'calendar-clock'], ['#historial', T('nav_historial'), 'award'], ...TURNOS.map((t) => ['#' + t.id, `${T('turno_n', { n: numTurno(t) })} · ${diaDe(t)} · ${L(t.tema)}`, 'siren'])].filter(([, t]) => casa(t)).map(([href, t, i]) => ({ g: 'secciones', href, t, i }));
+  const sec = [['#turnos', T('nav_turnos'), 'calendar-clock'], ['#rapido', T('rap_titulo'), 'zap'], ['#revision', T('rev_corto'), 'bot'], ['#avisos', T('av_corto'), 'landmark'], ['#plan', T('pl_corto'), 'calendar-days'], ['#historial', T('nav_historial'), 'award'], ...TURNOS.map((t) => ['#' + t.id, `${T('turno_n', { n: numTurno(t) })} · ${diaDe(t)} · ${L(t.tema)}`, 'siren'])].filter(([, t]) => casa(t)).map(([href, t, i]) => ({ g: 'secciones', href, t, i }));
   const alertas = Object.values(CASOS).filter((c) => casa(`${c.id} ${L(c.titulo)} ${L(c.regla)}`)).slice(0, n ? 12 : 6).map((c) => ({ g: 'alertas', href: '#' + c.turno, caso: c.id, t: `${c.id} · ${L(c.titulo)}`, i: 'siren' }));
+  // Revisiones y expedientes solo al escribir: con la búsqueda vacía bastan las secciones y unas alertas.
+  const otros = (lista, i) => (n ? lista.filter((c) => casa(`${c.id} ${L(c.titulo)}`)).slice(0, 6).map((c) => ({ g: 'practica', item: c.id, t: `${c.id} · ${L(c.titulo)}`, i })) : []);
   const glos = n ? T('glosario').filter(([k, v]) => casa(k + ' ' + v)).slice(0, 6).map(([k]) => ({ g: 'glosario', tab: 'glosario', t: k, i: 'book-open' })) : [];
-  resultados = [...sec, ...alertas, ...glos];
+  resultados = [...sec, ...alertas, ...otros(REVISION.casos, 'bot'), ...otros(AVISOS.casos, 'landmark'), ...glos];
   activo = 0;
   const caja = $('#q-res');
   if (!resultados.length) { caja.innerHTML = `<p class="vacio">${esc(T('buscar_vacio'))}</p>`; return; }
@@ -171,6 +177,7 @@ function elegirBusqueda(i) {
   const r = resultados[i]; if (!r) return;
   cerrarDialogo($('#dlg-buscar'));
   if (r.tab) return abrirAyuda(r.tab);
+  if (r.item) return abrirItem(r.item);
   if (r.caso) { UI.caso = r.caso; UI.panel = 'caso'; }
   if (location.hash === r.href) pintar(); else location.hash = r.href;
 }
